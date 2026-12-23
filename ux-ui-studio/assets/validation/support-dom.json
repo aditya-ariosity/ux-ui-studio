@@ -1,0 +1,97 @@
+{
+  "runner": "Node + JSDOM, executing actual app.js",
+  "testCount": 21,
+  "passed": 21,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Sample opens with three exact, non-overlapping suggestions and named controls",
+      "status": "passed"
+    },
+    {
+      "name": "Selection previews only chosen wording and never mutates the original draft",
+      "status": "passed"
+    },
+    {
+      "name": "All suggestions rejected disables apply; original remains byte-for-byte intact",
+      "status": "passed"
+    },
+    {
+      "name": "Apply subset, undo, and redo preserve exact drafts and selected choices",
+      "status": "passed"
+    },
+    {
+      "name": "A new selection after undo clears the obsolete redo branch",
+      "status": "passed"
+    },
+    {
+      "name": "Editing a draft invalidates old suggestions and disables stale apply",
+      "status": "passed"
+    },
+    {
+      "name": "Changing tone requires review and binds the new wording",
+      "status": "passed"
+    },
+    {
+      "name": "Empty and whitespace drafts retain input, show inline error, and focus the field",
+      "status": "passed"
+    },
+    {
+      "name": "Unmatched drafts return a truthful no-match state without changing the text",
+      "status": "passed"
+    },
+    {
+      "name": "Review loading locks input and supports cancellation without delayed changes",
+      "status": "passed"
+    },
+    {
+      "name": "Repeated matches and overlapping rules are applied by source positions",
+      "status": "passed"
+    },
+    {
+      "name": "Numbers, claims, names, and unsupported content stay unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "Pasted markup is rendered literally and cannot create elements or execute",
+      "status": "passed"
+    },
+    {
+      "name": "Start fresh and Load sample can both be undone without losing work",
+      "status": "passed"
+    },
+    {
+      "name": "A simulated suggestion exception preserves input and permits retry",
+      "status": "passed"
+    },
+    {
+      "name": "Clipboard rejection selects the exact preview for manual copying (mocked permission)",
+      "status": "passed"
+    },
+    {
+      "name": "Clipboard success copies only selected reply and announces feedback (mocked clipboard)",
+      "status": "passed"
+    },
+    {
+      "name": "Keyboard app undo/redo works outside fields and leaves textarea undo native",
+      "status": "passed"
+    },
+    {
+      "name": "Long drafts preserve all unrelated text and retain the declared input bound",
+      "status": "passed"
+    },
+    {
+      "name": "Guide handlers open and return focus (dialog methods stubbed; not a native focus-trap test)",
+      "status": "passed"
+    },
+    {
+      "name": "Self-contained artifact runs the identical app without external resource references",
+      "status": "passed"
+    }
+  ],
+  "limitations": [
+    "No rendered layout, screenshots, browser engine, font rendering, native clipboard, or native dialog behavior were tested.",
+    "Clipboard responses, generation exceptions, and dialog methods are explicitly simulated.",
+    "No accessibility conformance claim; static semantics and DOM behaviors are partial evidence."
+  ]
+}

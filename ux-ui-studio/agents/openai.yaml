@@ -1,0 +1,14 @@
+interface:
+  display_name: UX/UI Studio
+  short_description: Turn rough requests into complete, polished interfaces
+  default_prompt: Use $ux-ui-studio to turn this rough idea into a complete, working,
+    and visually checked experience.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

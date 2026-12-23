@@ -1,0 +1,15 @@
+/* Dispatch example tokens. Shipped beside index.html (not in a dot-folder) so the example renders after any zip/copy. */
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url("assets/InstrumentSans-Regular.ttf") format("truetype")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:700;font-display:swap;src:url("assets/InstrumentSans-Bold.ttf") format("truetype")}
+:root {
+  --color-background: #FAFBFC;
+  --color-foreground: #17212B;
+  --color-muted-foreground: #5F6C7A;
+  --color-primary: #255846;
+  --color-border: #D9DFE5;
+  --color-ring: #255846;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-panel: 8px;
+  --duration-fast: 120ms;
+}
+@media (prefers-reduced-motion: reduce) { :root { --duration-fast: 0ms; } }

@@ -1,0 +1,29 @@
+# Verification and Visual Correction
+
+## Verify the actual artifact
+
+Run syntax/build checks appropriate to the implementation. Open it in an available browser or native preview. A source file, screenshot from another project, or successful compile is not a render check.
+
+Inspect narrow, medium, and wide content-relevant sizes plus text zoom, long content, and RTL when relevant. Exercise the main journey and recovery. Check real image/font loading, page overflow, cut-off panels, overlay focus, sticky content, names/roles/states, data correctness, and console/network failures.
+
+Use the bundled `inspect.mjs` when Playwright and a browser already exist. It loads a fresh page for every width and state and records captures plus measured observations: `fonts_unavailable` (a declared family that renders identically to two fallbacks), `offscreen_controls` (annotated when inside a horizontal scroller, because a hidden row action or status is still a defect), page overflow, unnamed controls, images, and console/network failures. axe-core runs when resolvable from the project, `--module-root` (repeatable), or `--axe-path`; its own stylesheet re-fetches are recorded as side effects, not page failures. Otherwise `axe` reads `not_available`.
+
+`--states default,empty,error,long` exercises the optional prototype fixture hooks; real apps need their own scenario interactions. A missing hook, a hook that declines the state, or a hook that produces no observable change is an unexecuted state, not a pass. Use `--dir rtl`, `--color-scheme dark`, `--motion no-preference`, and `--widths` to cover mirroring, theme, motion, and content-relevant sizes.
+
+Use `--executable <browser-path>` for an existing compatible runtime and `--module-root <node_modules-directory>` when Playwright is installed outside the project. Repeat `--browser-arg=<flag>` only for launch flags required by that known runtime. The runner isolates viewport runs in separate browser instances. A test-only portable browser may be placed in the project when the environment permits ordinary dependency setup; do not modify system packages or promise that every host has a browser.
+
+If dependencies are unavailable, use a host browser/preview or relevant audit tool. If rendering remains blocked, state that limitation and complete available code/data checks. Never download/install an OS dependency silently or fabricate screenshots, axe findings, task completion, or conformance.
+
+## Judge craft independently
+
+Check the rendered composition's focal hierarchy, alignment, grouping, typography, spacing rhythm, density, component anatomy, asset relevance, chart clarity, and purposeful motion. Compare against the resolved visual direction. Avoid using the agent's explanation as evidence of polish.
+
+Record `View/state | Evidence | Consequence | Cause | Correction | Re-check`. Fix high-impact failures first, then correct consistency and finish. Use actual changes and captures, not a pass declaration that mirrors the checklist.
+
+## Accessibility and interaction
+
+Test keyboard order, focus, overlay return, names, errors/status, touch/gesture alternatives, reduced motion, contrast, reflow, and scaling as relevant. Automated rules cover only part of accessibility. Keep confirmed failures, risks, and untested criteria separate.
+
+## Independent review
+
+For complex tasks, a fresh reviewer should receive the artifact and user brief without the expected diagnosis. Use it when the host supports delegation. Resolve concrete findings and preserve disagreements. A self-review is useful but not independent evidence of user comprehension.

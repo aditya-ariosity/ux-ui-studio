@@ -1,0 +1,132 @@
+{
+  "runtime": {
+    "node": "v24.19.0",
+    "playwright": "1.64.1",
+    "executable": "/workspace/scratch/fc9fd9952d1b/studio-forward-test/dispatch/.browser-runtime/chromium",
+    "launch": {
+      "headless": true,
+      "args": "Playwright defaults; no custom args"
+    },
+    "environment": {
+      "TMPDIR": "/workspace/scratch/fc9fd9952d1b/studio-forward-test/dispatch/.browser-runtime",
+      "XDG_CACHE_HOME": "/workspace/scratch/fc9fd9952d1b/studio-forward-test/dispatch/.browser-runtime/cache",
+      "XDG_CONFIG_HOME": "/workspace/scratch/fc9fd9952d1b/studio-forward-test/dispatch/.browser-runtime/config"
+    },
+    "chromium": "153.0.8010.0"
+  },
+  "tests": [
+    {
+      "name": "Fixture totals and global snapshot agree",
+      "status": "passed"
+    },
+    {
+      "name": "Search + depot + delayed status compose; detail return retains scope and focus",
+      "status": "passed"
+    },
+    {
+      "name": "No-result state and clear-filter recovery",
+      "status": "passed"
+    },
+    {
+      "name": "Selection updates preview; earliest-finish sorting is chronological",
+      "status": "passed"
+    },
+    {
+      "name": "Review persists after reload and can be undone; closing restores route focus",
+      "status": "passed"
+    },
+    {
+      "name": "Missing driver data is explicit; completed final stop agrees with route finish",
+      "status": "passed"
+    },
+    {
+      "name": "Attention shortcut and completed navigation select correct subsets",
+      "status": "passed"
+    },
+    {
+      "name": "Native dialog traps Tab and Escape restores focus",
+      "status": "passed"
+    },
+    {
+      "name": "Reflow 360px, loaded fonts, no page overflow",
+      "status": "passed"
+    },
+    {
+      "name": "Mobile dialog and footer fit viewport",
+      "status": "passed"
+    },
+    {
+      "name": "Reflow 768px, loaded fonts, no page overflow",
+      "status": "passed"
+    },
+    {
+      "name": "Reflow 1024px, loaded fonts, no page overflow",
+      "status": "passed"
+    },
+    {
+      "name": "Reflow 1440px, loaded fonts, no page overflow",
+      "status": "passed"
+    },
+    {
+      "name": "200 percent equivalent reflow at 720x450",
+      "status": "passed"
+    },
+    {
+      "name": "No page, console or failed-request errors",
+      "status": "passed"
+    }
+  ],
+  "accessibility": [
+    {
+      "state": "desktop-board",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 4
+        }
+      ],
+      "passes": 31
+    },
+    {
+      "state": "desktop-route-detail",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 7
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "state": "mobile-board",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 6
+        }
+      ],
+      "passes": 32
+    },
+    {
+      "state": "mobile-route-detail",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "count": 7
+        }
+      ],
+      "passes": 23
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Automated axe and DOM checks do not establish full WCAG conformance.",
+    "Fictional static data; no real GPS or dispatch integration."
+  ],
+  "target": "http://127.0.0.1:43073",
+  "status": "passed"
+}

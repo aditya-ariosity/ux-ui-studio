@@ -1,0 +1,38 @@
+# Changelog
+
+## 0.2.0 — 2026-10-18
+
+General-purpose hardening. Focus: tools that never report an unmeasured pass, sensible interpretation of any prompt, dials that change output, and a package that works after a plain unzip.
+
+### Inspector (`scripts/inspect.mjs`)
+- Font availability is measured from rendering (`fonts_unavailable`), not read from declared CSS. v0.1.0 reported `loaded` for fonts that never loaded.
+- A missing, declining, or no-op state hook is reported as not executed. v0.1.0 counted unchanged screenshots as checked states.
+- New `offscreen_controls` finds actions outside the viewport, including inside horizontal scrollers.
+- Fresh page per width and state, so states no longer leak into each other.
+- axe-core runs when resolvable (`--module-root`, repeatable, or `--axe-path`); its own stylesheet re-fetches are recorded as side effects, not page failures.
+- New options: `--widths`, `--dir`, `--color-scheme`, `--motion`. New exit code 4 when nothing executed. Status `partial_requires_review` when some states were skipped.
+
+### Planner (`scripts/studio.py`)
+- Classifier: general product vocabulary, negation anywhere ("not a dashboard, a CRM"), ties favour specific surfaces, and every result carries `confidence` and `runner_up`. Non-Latin requests return `confidence: none` instead of a guess. Held-out set: 18/30 → 29/30.
+- New `content-site` recipe for blogs, documentation, and help centers.
+- Dark theme requires the word "dark" (no more "dark chocolate" or "darkroom" themes); negation respected.
+- Density is continuous; motion sets duration tokens (zero under reduced motion); `visual.dial_effects` states what each dial changed.
+- Contrast: hue-preserving adjustment; filled controls deepen their fill instead of getting black labels; supplied brand fills are never altered. New `control_border` (3:1, WCAG 1.4.11) and `primary_text` (4.5:1, for brand colour used as text) roles.
+- Fonts: display, handwriting, and monospace faces are rejected for working interfaces, with reasons in `visual.rejected_catalog_fonts`; explicit fonts are never overridden. Category-correct fallback stacks. Per-script fonts for 12 scripts in `visual.font_stacks`; inferred locales use `und-<Script>`. Google Fonts requests use only weights that exist (an invalid weight failed the whole request).
+- Created files follow the user's umask (v0.1.0 wrote 0600).
+
+### Scaffold (`scripts/prototype.py`)
+- Consumes spacing, radius, motion, scrim, and control-border tokens.
+- Record tables stack by container width, so row actions stay visible beside a sidebar and on phones.
+- Site header layout for content artifacts; dedicated content-site body with working search and no-result state.
+- Embedded fonts use bundled Latin WOFF2 subsets: about 665 KB → 180 KB per scaffold.
+
+### Package
+- Dispatch example tokens moved out of a dot-folder that zip tools drop; the example rendered in a default serif with no tokens in v0.1.0. Its phone layout now keeps route status and actions visible.
+- Added missing OFL license files for IBM Plex Serif and Instrument Serif.
+- Toolkit token validator accepts Studio token sources (18 false errors → clean pass).
+- 33 tests (from 18), including inspector negative controls and a license-compliance test.
+
+### Known limits
+- Lexical planner; one Chromium engine verified; no matched comparison against UI UX Pro Max.
+- Toolkit image generators remain Gemini-only and optional.

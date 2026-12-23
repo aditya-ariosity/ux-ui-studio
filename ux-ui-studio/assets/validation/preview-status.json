@@ -1,0 +1,42 @@
+{
+  "skill_version": "0.2.0",
+  "date": "2026-10-18",
+  "status": "tested preview",
+  "regression_suite": {
+    "command": "python3 -m unittest discover -s scripts/tests -v",
+    "passed": 33,
+    "failed": 0,
+    "skipped": 0
+  },
+  "inspection_sweep": {
+    "evidence": "inspection-sweep.json",
+    "targets": 30,
+    "axe": "executed on every target",
+    "axe_violations": 0,
+    "page_overflow_runs": 0,
+    "offscreen_findings": [
+      "example:dispatch: Completed 2"
+    ]
+  },
+  "classifier": {
+    "held_out_prompts": 30,
+    "v0_1_0": 18,
+    "v0_2_0": 29
+  },
+  "superseded": {
+    "files": [
+      "dispatch-browser.json",
+      "support-browser.json",
+      "support-dom.json"
+    ],
+    "reason": "Recorded against v0.1.0. The v0.2.0 inspector found that the dispatch example hid route status and row actions at 360 px; the example's phone layout was corrected. The original browser test code was not shipped, so those results cannot be reproduced."
+  },
+  "limits": [
+    "One Chromium engine; other browsers and native runtimes unverified",
+    "Scaffolds are functional starting points, not finished designs; visual craft was reviewed by sampling, not scored",
+    "No matched end-to-end comparison against UI UX Pro Max; no superiority claim",
+    "The planner is lexical; it reports confidence and cannot read non-Latin requests",
+    "Automated checks are not WCAG conformance",
+    "The dispatch tab strip scrolls horizontally at 360 px by design; the last tab is partly hidden"
+  ]
+}

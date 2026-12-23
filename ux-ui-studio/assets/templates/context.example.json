@@ -1,0 +1,13 @@
+{
+  "artifact": "dashboard",
+  "stack": "react",
+  "theme": "light",
+  "density": 8,
+  "locale": "en",
+  "style": "Operational dispatch: a dominant route-comparison view, compact records, quiet surfaces, and amber exception markers. Proposed direction; replace with existing brand evidence.",
+  "fonts": {"heading": "Instrument Sans", "body": "Instrument Sans"},
+  "colors": {"primary": "#145C4A", "on_primary": "#FFFFFF"},
+  "assets": [],
+  "data": [],
+  "open_decisions": ["Confirm actual route and delay definitions with the data owner before connecting live data."]
+}

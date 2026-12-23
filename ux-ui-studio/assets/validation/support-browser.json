@@ -1,0 +1,453 @@
+{
+  "engine": "Chromium, real browser via Playwright",
+  "executablePath": "/workspace/scratch/fc9fd9952d1b/studio-browser-runtime/chromium",
+  "launchArgs": [
+    "--disable-gpu",
+    "--disable-software-rasterizer",
+    "--single-process",
+    "--no-zygote"
+  ],
+  "results": [
+    {
+      "name": "Actual source renders at 1440, 1024, 768, 360, and 320 without horizontal page or panel overflow",
+      "status": "passed"
+    },
+    {
+      "name": "Paste → generate → select subset → final preview → apply → undo/redo at 1440px",
+      "status": "passed"
+    },
+    {
+      "name": "Paste → generate → select subset → final preview → apply → undo/redo at 360px",
+      "status": "passed"
+    },
+    {
+      "name": "Native skip link is hidden until keyboard focus and Enter moves focus to the draft",
+      "status": "passed"
+    },
+    {
+      "name": "Real checkbox keyboard control, visible focus, and all-rejected apply disabled",
+      "status": "passed"
+    },
+    {
+      "name": "Loading, cancellation, stale input, whitespace validation, and unmatched-draft recovery in browser",
+      "status": "passed"
+    },
+    {
+      "name": "Native dialog contains keyboard focus, Escape closes it, and focus returns to guide control",
+      "status": "passed"
+    },
+    {
+      "name": "Long unbroken input and final output reflow at 320px without document overflow",
+      "status": "passed"
+    },
+    {
+      "name": "200% CSS zoom at desktop retains controls without document overflow",
+      "status": "passed"
+    },
+    {
+      "name": "Reduced motion is honored in actual computed styles during generation",
+      "status": "passed"
+    },
+    {
+      "name": "Real browser Clipboard API copies the selected final reply in isolated headless context",
+      "status": "passed"
+    },
+    {
+      "name": "Self-contained delivery artifact renders offline with loaded font and functioning apply/undo",
+      "status": "passed"
+    },
+    {
+      "name": "No page errors, console errors, failed assets, or HTTP error responses during browser checks",
+      "status": "passed"
+    }
+  ],
+  "captures": [
+    {
+      "name": "baseline-1440",
+      "path": "baseline-1440.png"
+    },
+    {
+      "name": "baseline-1024",
+      "path": "baseline-1024.png"
+    },
+    {
+      "name": "baseline-768",
+      "path": "baseline-768.png"
+    },
+    {
+      "name": "baseline-360",
+      "path": "baseline-360.png"
+    },
+    {
+      "name": "baseline-320",
+      "path": "baseline-320.png"
+    },
+    {
+      "name": "journey-1440-review",
+      "path": "journey-1440-review.png"
+    },
+    {
+      "name": "journey-1440-selected-preview",
+      "path": "journey-1440-selected-preview.png"
+    },
+    {
+      "name": "journey-1440-applied",
+      "path": "journey-1440-applied.png"
+    },
+    {
+      "name": "journey-1440-undone",
+      "path": "journey-1440-undone.png"
+    },
+    {
+      "name": "journey-360-review",
+      "path": "journey-360-review.png"
+    },
+    {
+      "name": "journey-360-selected-preview",
+      "path": "journey-360-selected-preview.png"
+    },
+    {
+      "name": "journey-360-applied",
+      "path": "journey-360-applied.png"
+    },
+    {
+      "name": "journey-360-undone",
+      "path": "journey-360-undone.png"
+    },
+    {
+      "name": "narrow-all-rejected",
+      "path": "narrow-all-rejected.png"
+    },
+    {
+      "name": "narrow-loading",
+      "path": "narrow-loading.png"
+    },
+    {
+      "name": "narrow-validation",
+      "path": "narrow-validation.png"
+    },
+    {
+      "name": "narrow-no-matches",
+      "path": "narrow-no-matches.png"
+    },
+    {
+      "name": "narrow-guide",
+      "path": "narrow-guide.png"
+    },
+    {
+      "name": "320-long-final",
+      "path": "320-long-final.png"
+    },
+    {
+      "name": "desktop-css-zoom-200",
+      "path": "desktop-css-zoom-200.png"
+    },
+    {
+      "name": "standalone-offline",
+      "path": "standalone-offline.png"
+    }
+  ],
+  "diagnostics": [
+    {
+      "name": "baseline-1440",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bodyFont": "\"Work Sans\", system-ui, sans-serif",
+      "fontFaces": [
+        {
+          "family": "Work Sans",
+          "status": "loaded"
+        }
+      ],
+      "overflow": false,
+      "panels": [
+        {
+          "x": 72,
+          "y": 254.1875,
+          "width": 546.953125,
+          "right": 618.953125
+        },
+        {
+          "x": 642.953125,
+          "y": 254.1875,
+          "width": 725.046875,
+          "right": 1368
+        }
+      ],
+      "unnamed": []
+    },
+    {
+      "name": "baseline-1024",
+      "width": 1024,
+      "documentWidth": 1024,
+      "bodyFont": "\"Work Sans\", system-ui, sans-serif",
+      "fontFaces": [
+        {
+          "family": "Work Sans",
+          "status": "loaded"
+        }
+      ],
+      "overflow": false,
+      "panels": [
+        {
+          "x": 28,
+          "y": 244.1875,
+          "width": 453.328125,
+          "right": 481.328125
+        },
+        {
+          "x": 497.328125,
+          "y": 244.1875,
+          "width": 498.671875,
+          "right": 996
+        }
+      ],
+      "unnamed": []
+    },
+    {
+      "name": "baseline-768",
+      "width": 768,
+      "documentWidth": 768,
+      "bodyFont": "\"Work Sans\", system-ui, sans-serif",
+      "fontFaces": [
+        {
+          "family": "Work Sans",
+          "status": "loaded"
+        }
+      ],
+      "overflow": false,
+      "panels": [
+        {
+          "x": 20,
+          "y": 255.390625,
+          "width": 728,
+          "right": 748
+        },
+        {
+          "x": 20,
+          "y": 910.390625,
+          "width": 728,
+          "right": 748
+        }
+      ],
+      "unnamed": []
+    },
+    {
+      "name": "baseline-360",
+      "width": 360,
+      "documentWidth": 360,
+      "bodyFont": "\"Work Sans\", system-ui, sans-serif",
+      "fontFaces": [
+        {
+          "family": "Work Sans",
+          "status": "loaded"
+        }
+      ],
+      "overflow": false,
+      "panels": [
+        {
+          "x": 14,
+          "y": 255.390625,
+          "width": 332,
+          "right": 346
+        },
+        {
+          "x": 14,
+          "y": 953.390625,
+          "width": 332,
+          "right": 346
+        }
+      ],
+      "unnamed": []
+    },
+    {
+      "name": "baseline-320",
+      "width": 320,
+      "documentWidth": 320,
+      "bodyFont": "\"Work Sans\", system-ui, sans-serif",
+      "fontFaces": [
+        {
+          "family": "Work Sans",
+          "status": "loaded"
+        }
+      ],
+      "overflow": false,
+      "panels": [
+        {
+          "x": 14,
+          "y": 255.390625,
+          "width": 292,
+          "right": 306
+        },
+        {
+          "x": 14,
+          "y": 1003.390625,
+          "width": 292,
+          "right": 306
+        }
+      ],
+      "unnamed": []
+    },
+    {
+      "name": "journey-1440-redo",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bodyFont": "\"Work Sans\", system-ui, sans-serif",
+      "fontFaces": [
+        {
+          "family": "Work Sans",
+          "status": "loaded"
+        }
+      ],
+      "overflow": false,
+      "panels": [
+        {
+          "x": 72,
+          "y": 254.1875,
+          "width": 546.953125,
+          "right": 618.953125
+        },
+        {
+          "x": 642.953125,
+          "y": 254.1875,
+          "width": 725.046875,
+          "right": 1368
+        }
+      ],
+      "unnamed": []
+    },
+    {
+      "name": "skip-link-at-scrolled-position",
+      "scrollY": 719,
+      "top": -100,
+      "focused": false
+    },
+    {
+      "name": "journey-360-redo",
+      "width": 360,
+      "documentWidth": 360,
+      "bodyFont": "\"Work Sans\", system-ui, sans-serif",
+      "fontFaces": [
+        {
+          "family": "Work Sans",
+          "status": "loaded"
+        }
+      ],
+      "overflow": false,
+      "panels": [
+        {
+          "x": 14,
+          "y": -527.609375,
+          "width": 332,
+          "right": 346
+        },
+        {
+          "x": 14,
+          "y": 167.390625,
+          "width": 332,
+          "right": 346
+        }
+      ],
+      "unnamed": []
+    },
+    {
+      "name": "320-long-final",
+      "width": 320,
+      "documentWidth": 320,
+      "bodyFont": "\"Work Sans\", system-ui, sans-serif",
+      "fontFaces": [
+        {
+          "family": "Work Sans",
+          "status": "loaded"
+        }
+      ],
+      "overflow": false,
+      "panels": [
+        {
+          "x": 14,
+          "y": -326.609375,
+          "width": 292,
+          "right": 306
+        },
+        {
+          "x": 14,
+          "y": 418.390625,
+          "width": 292,
+          "right": 306
+        }
+      ],
+      "unnamed": []
+    },
+    {
+      "name": "desktop-css-zoom-200",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bodyFont": "\"Work Sans\", system-ui, sans-serif",
+      "fontFaces": [
+        {
+          "family": "Work Sans",
+          "status": "loaded"
+        }
+      ],
+      "overflow": false,
+      "panels": [
+        {
+          "x": 96,
+          "y": 508.390625,
+          "width": 516,
+          "right": 612
+        },
+        {
+          "x": 660,
+          "y": 508.390625,
+          "width": 684,
+          "right": 1344
+        }
+      ],
+      "unnamed": []
+    },
+    {
+      "name": "standalone-offline",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bodyFont": "\"Work Sans\", system-ui, sans-serif",
+      "fontFaces": [
+        {
+          "family": "Work Sans",
+          "status": "loaded"
+        }
+      ],
+      "overflow": false,
+      "panels": [
+        {
+          "x": 72,
+          "y": 254.1875,
+          "width": 546.953125,
+          "right": 618.953125
+        },
+        {
+          "x": 642.953125,
+          "y": 254.1875,
+          "width": 725.046875,
+          "right": 1368
+        }
+      ],
+      "unnamed": []
+    },
+    {
+      "consoleErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "limitations": [
+    "A single Chromium headless engine; no Firefox, Safari, physical mobile device, screen reader, or user study.",
+    "No live AI service. The generation is the actual local rule engine.",
+    "Clipboard is tested through the real browser API in an isolated headless session, not the user’s desktop clipboard.",
+    "No axe or WCAG conformance audit."
+  ],
+  "version": "153.0.8010.0",
+  "testCount": 13,
+  "passed": 13,
+  "failed": 0,
+  "status": "passed"
+}

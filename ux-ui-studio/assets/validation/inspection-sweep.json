@@ -1,0 +1,453 @@
+{
+ "skill_version": "0.2.0",
+ "date": "2026-10-18",
+ "runner": "scripts/inspect.mjs with axe-core 4.10.2, Playwright 1.56, headless Chromium",
+ "widths": [
+  360,
+  768,
+  1440
+ ],
+ "note": "Google-hosted fonts were unreachable in the test environment; they are correctly reported as unavailable. Scaffold states other than default exist only on layouts with a records table; elsewhere they are reported as not executed.",
+ "results": [
+  {
+   "target": "example:dispatch",
+   "status": "findings",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 0,
+   "overflow": 0,
+   "offscreen": [
+    "Completed 2"
+   ],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 7
+  },
+  {
+   "target": "example:support",
+   "status": "captured_requires_review",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 0,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 509
+  },
+  {
+   "target": "ai-workspace/light",
+   "status": "partial_requires_review",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 178
+  },
+  {
+   "target": "ai-workspace/dark",
+   "status": "partial_requires_review",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 178
+  },
+  {
+   "target": "brand-assets/light",
+   "status": "findings",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [
+    "Cormorant",
+    "Montserrat"
+   ],
+   "axe_violations": [],
+   "failed": [
+    "css2"
+   ],
+   "kb": 17
+  },
+  {
+   "target": "brand-assets/dark",
+   "status": "findings",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [
+    "Cormorant",
+    "Montserrat"
+   ],
+   "axe_violations": [],
+   "failed": [
+    "css2"
+   ],
+   "kb": 17
+  },
+  {
+   "target": "commerce/light",
+   "status": "partial_requires_review",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 177
+  },
+  {
+   "target": "commerce/dark",
+   "status": "partial_requires_review",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 177
+  },
+  {
+   "target": "content-site/light",
+   "status": "partial_requires_review",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 178
+  },
+  {
+   "target": "content-site/dark",
+   "status": "partial_requires_review",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 178
+  },
+  {
+   "target": "dashboard/light",
+   "status": "findings",
+   "axe": "executed",
+   "executed": 12,
+   "skipped": 0,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [
+    "Fira Sans"
+   ],
+   "axe_violations": [],
+   "failed": [
+    "css2"
+   ],
+   "kb": 98
+  },
+  {
+   "target": "dashboard/dark",
+   "status": "findings",
+   "axe": "executed",
+   "executed": 12,
+   "skipped": 0,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [
+    "Fira Sans"
+   ],
+   "axe_violations": [],
+   "failed": [
+    "css2"
+   ],
+   "kb": 98
+  },
+  {
+   "target": "existing-interface/light",
+   "status": "captured_requires_review",
+   "axe": "executed",
+   "executed": 12,
+   "skipped": 0,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 178
+  },
+  {
+   "target": "existing-interface/dark",
+   "status": "captured_requires_review",
+   "axe": "executed",
+   "executed": 12,
+   "skipped": 0,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 178
+  },
+  {
+   "target": "expert-tool/light",
+   "status": "captured_requires_review",
+   "axe": "executed",
+   "executed": 12,
+   "skipped": 0,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 178
+  },
+  {
+   "target": "expert-tool/dark",
+   "status": "captured_requires_review",
+   "axe": "executed",
+   "executed": 12,
+   "skipped": 0,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 178
+  },
+  {
+   "target": "marketing/light",
+   "status": "findings",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [
+    "Lexend Mega",
+    "Public Sans"
+   ],
+   "axe_violations": [],
+   "failed": [
+    "css2"
+   ],
+   "kb": 17
+  },
+  {
+   "target": "marketing/dark",
+   "status": "findings",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [
+    "Lexend Mega",
+    "Public Sans"
+   ],
+   "axe_violations": [],
+   "failed": [
+    "css2"
+   ],
+   "kb": 17
+  },
+  {
+   "target": "mobile-app/light",
+   "status": "partial_requires_review",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 177
+  },
+  {
+   "target": "mobile-app/dark",
+   "status": "partial_requires_review",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 177
+  },
+  {
+   "target": "portfolio/light",
+   "status": "findings",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [
+    "Archivo",
+    "Space Grotesk"
+   ],
+   "axe_violations": [],
+   "failed": [
+    "css2"
+   ],
+   "kb": 17
+  },
+  {
+   "target": "portfolio/dark",
+   "status": "findings",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [
+    "Archivo",
+    "Space Grotesk"
+   ],
+   "axe_violations": [],
+   "failed": [
+    "css2"
+   ],
+   "kb": 17
+  },
+  {
+   "target": "presentation/light",
+   "status": "partial_requires_review",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 178
+  },
+  {
+   "target": "presentation/dark",
+   "status": "partial_requires_review",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 178
+  },
+  {
+   "target": "product-interface/light",
+   "status": "findings",
+   "axe": "executed",
+   "executed": 12,
+   "skipped": 0,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [
+    "Nunito Sans",
+    "Rubik"
+   ],
+   "axe_violations": [],
+   "failed": [
+    "css2"
+   ],
+   "kb": 18
+  },
+  {
+   "target": "product-interface/dark",
+   "status": "findings",
+   "axe": "executed",
+   "executed": 12,
+   "skipped": 0,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [
+    "Nunito Sans",
+    "Rubik"
+   ],
+   "axe_violations": [],
+   "failed": [
+    "css2"
+   ],
+   "kb": 18
+  },
+  {
+   "target": "public-site/light",
+   "status": "partial_requires_review",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 178
+  },
+  {
+   "target": "public-site/dark",
+   "status": "partial_requires_review",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 178
+  },
+  {
+   "target": "transaction/light",
+   "status": "partial_requires_review",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 177
+  },
+  {
+   "target": "transaction/dark",
+   "status": "partial_requires_review",
+   "axe": "executed",
+   "executed": 3,
+   "skipped": 9,
+   "overflow": 0,
+   "offscreen": [],
+   "fonts_missing": [],
+   "axe_violations": [],
+   "failed": [],
+   "kb": 177
+  }
+ ]
+}

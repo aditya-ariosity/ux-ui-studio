@@ -1,0 +1,37 @@
+{
+  "name": "ux-ui-studio",
+  "version": "0.2.0",
+  "release_status": "preview",
+  "entrypoint": "../SKILL.md",
+  "upstream": {
+    "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "commit": "56ea9cf174ed86786187daa9de0e6247cb0747e4",
+    "license": "MIT",
+    "license_file": "catalog/LICENSE",
+    "imported": [
+      "canonical data and three search/generator modules",
+      "brand, design-system, ui-styling, design, banner-design, slides resources"
+    ],
+    "modifications": [
+      "internal SKILL.md files renamed WORKFLOW.md; entrypoint and orchestration implemented separately",
+      "html-token-validator.py accepts Studio token sources and skips custom-property definitions",
+      "missing OFL license files added for IBM Plex Serif and Instrument Serif (from the google/fonts repository)"
+    ]
+  },
+  "coverage": {
+    "catalog_domains": 12,
+    "stack_adapters": 22,
+    "artifact_recipes": 14
+  },
+  "verification_policy": "Executed checks and blocked checks are reported separately. Unit tests and instruction review scores do not establish visual superiority.",
+  "dependencies": {
+    "planner": "Python 3.10+ standard library",
+    "inspection": "Node.js 18+, Playwright, compatible browser; axe-core optional (resolved from the project or --module-root)",
+    "integrations": "Host-provided tools, packages, credentials, and permissions as needed"
+  },
+  "bundled_web_fonts": {
+    "directory": "fonts-web",
+    "license": "SIL OFL 1.1",
+    "note": "Latin subsets of families without a Reserved Font Name"
+  }
+}
