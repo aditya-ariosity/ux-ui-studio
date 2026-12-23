@@ -10,7 +10,7 @@ Inspect supplied identity and existing tokens. Define voice, typography, color, 
 
 `assets/toolkit/design/references/` and `assets/toolkit/banner-design/references/` include composition, format, logo, icon, corporate-identity deliverable, social, and banner workflows. Their search tools provide local style/industry/format data. Prefer available host image/vector tools. Older scripts may require provider credentials or unavailable models; verify availability and never promise provider-independent image generation.
 
-Resolve exact purpose, dimensions, safe zones, copy, actual logo, and export target. Construct at the correct ratio. Generate new assets where supported, inspect the exported pixels, and retain editable source. Avoid routine clarification for reversible layout decisions. Native image-generation transparency/output rules take precedence over old upstream defaults.
+Resolve exact purpose, dimensions, safe zones, copy, actual logo, and export target. Construct at the correct ratio. Generate new assets where supported, inspect the exported pixels, and retain editable source. Avoid routine clarification for reversible layout decisions. Native image-generation transparency/output rules take precedence over older defaults in the bundled toolkit.
 
 ## Presentations
 
