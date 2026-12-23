@@ -698,7 +698,7 @@ def main():
         elif args.command == "search":
             value = search_stack(args.query, args.stack, args.limit) if args.stack else search(args.query, args.domain, args.limit)
         elif args.command == "catalog":
-            value = {"domains": {}, "stacks": AVAILABLE_STACKS, "license": "MIT; see assets/catalog/LICENSE and catalogs-and-attribution.md"}
+            value = {"domains": {}, "stacks": AVAILABLE_STACKS, "license": "MIT; see assets/catalog/LICENSE and references/catalogs.md"}
             for name, config in CSV_CONFIG.items():
                 with (CATALOG / "data" / config["file"]).open(encoding="utf-8-sig") as handle:
                     value["domains"][name] = {"file": config["file"], "rows": len(list(csv.DictReader(handle)))}

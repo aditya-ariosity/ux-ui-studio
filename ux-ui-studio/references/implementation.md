@@ -21,7 +21,7 @@ For a fresh web prototype with no chosen stack, plain HTML/CSS/JS can complete t
 
 `assets/toolkit/design-system/scripts/generate-tokens.cjs` converts the adjacent starter token JSON to CSS/Tailwind. `validate-tokens.cjs` and `html-token-validator.py` offer heuristic token checks. Use them when that token structure fits the product. Never create a second system beside an established one.
 
-The upstream modules are reference/tool implementations, not independent skill dependencies. Resolve paths from this skill. The root workflow controls intent, permissions, source truth, and verification whenever older bundled wording conflicts.
+The bundled catalogue and toolkit modules are reference/tool implementations, not independent skill dependencies. Resolve paths from this skill. The root workflow controls intent, permissions, source truth, and verification whenever older bundled wording conflicts.
 
 ## Completion versus scaffold
 

@@ -32,4 +32,4 @@ Inspector tests skip when no Playwright browser is available.
 
 ## Licenses
 
-UX/UI Studio orchestration: see repository terms. Bundled catalog data and toolkit resources: MIT, from Next Level Builder's UI UX Pro Max (`assets/catalog/LICENSE`, `references/catalogs-and-attribution.md`). Fonts: SIL Open Font License 1.1, with each family's license beside its files.
+UX/UI Studio (workflow, references, planner, inspector, scaffold, tests): MIT, see the repository LICENSE. Bundled third-party data in `assets/catalog/` and `assets/toolkit/`: MIT, UI UX Pro Max by Next Level Builder, with its licence at `assets/catalog/LICENSE`. Fonts: SIL Open Font License 1.1, with each family's license beside its files.

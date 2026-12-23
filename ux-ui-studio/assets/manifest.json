@@ -1,19 +1,20 @@
 {
   "name": "ux-ui-studio",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "release_status": "preview",
   "entrypoint": "../SKILL.md",
-  "upstream": {
+  "third_party": {
+    "source": "UI UX Pro Max by Next Level Builder",
     "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
     "commit": "56ea9cf174ed86786187daa9de0e6247cb0747e4",
     "license": "MIT",
     "license_file": "catalog/LICENSE",
-    "imported": [
-      "canonical data and three search/generator modules",
-      "brand, design-system, ui-styling, design, banner-design, slides resources"
+    "included": [
+      "catalogue data and three search modules (assets/catalog)",
+      "brand, design-system, ui-styling, design, banner-design and slides resources (assets/toolkit)"
     ],
-    "modifications": [
-      "internal SKILL.md files renamed WORKFLOW.md; entrypoint and orchestration implemented separately",
+    "changes": [
+      "internal SKILL.md files renamed WORKFLOW.md",
       "html-token-validator.py accepts Studio token sources and skips custom-property definitions",
       "missing OFL license files added for IBM Plex Serif and Instrument Serif (from the google/fonts repository)"
     ]

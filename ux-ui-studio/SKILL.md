@@ -2,7 +2,7 @@
 name: ux-ui-studio
 description: Design, build, repair, and review complete web, mobile, and desktop interfaces from rough ideas, screenshots, URLs, briefs, or code. Expand incomplete requests into a coherent journey, resolve visual systems, implement screens and states, source assets and charts, and inspect results. Use for "build this", "make it look good", "fix this UI", dashboards, AI products, websites, apps, brands, presentations, and UX audits. Includes catalogs, production workflows, stack guidance, and verification tools; no companion design skill is required.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # UX/UI Studio
@@ -58,7 +58,7 @@ python3 "$STUDIO/scripts/studio.py" search "distribution outliers" --domain char
 
 Use `catalog` for coverage. `--variance`, `--motion`, and `--density` accept 1-10 on `plan`; `visual.dial_effects` states exactly what each changed. Density sets the continuous spacing scale and body size; motion sets duration tokens, always zero under reduced motion; variance only biases `catalog_style_candidate`, which you apply or reject. The planner vets catalog fonts for the surface and records replacements in `visual.rejected_catalog_fonts`; explicit `--context` fonts are never overridden. Detected scripts get per-script fonts in `visual.font_stacks`.
 
-Verify result identity, applicability, sources, and versions. Rewrite once if irrelevant, then label fallback reasoning. Check current official docs for version-sensitive code. Catalog rows can be wrong, stereotyped, stale, or incomplete. Internal confidence is not user evidence. Read [catalogs-and-attribution.md](references/catalogs-and-attribution.md) for domains and toolkit paths.
+Verify result identity, applicability, sources, and versions. Rewrite once if irrelevant, then label fallback reasoning. Check current official docs for version-sensitive code. Catalog rows can be wrong, stereotyped, stale, or incomplete. Internal confidence is not user evidence. Read [catalogs.md](references/catalogs.md) for domains and toolkit paths.
 
 ## 4. Complete the journey
 

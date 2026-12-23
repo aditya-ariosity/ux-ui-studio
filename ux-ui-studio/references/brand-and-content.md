@@ -1,6 +1,6 @@
 # Brand, Graphics, Presentations, and Narratives
 
-Use these methods inside this skill. No other design skill needs to be invoked. The internal toolkit retains upstream source attribution and relative sibling paths; run commands by their actual bundled location and read provider/dependency requirements before execution.
+Use these methods inside this skill. No other design skill needs to be invoked. The bundled toolkit keeps its original licence metadata and relative sibling paths; run commands by their actual bundled location and read provider/dependency requirements before execution.
 
 ## Brand identity
 

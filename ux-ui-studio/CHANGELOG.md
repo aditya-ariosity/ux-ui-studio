@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 — 2026-12-23
+
+Documentation only; no behaviour change.
+
+- Clarified licensing: the workflow, references, planner, inspector, scaffold and tests are UX/UI Studio's own; the catalogue data and toolkit resources are bundled third-party files (MIT, UI UX Pro Max).
+- Renamed `references/catalogs-and-attribution.md` to `references/catalogs.md`.
+- `assets/manifest.json`: `upstream` became `third_party`.
+
 ## 0.2.0 — 2026-10-18
 
 General-purpose hardening. Focus: tools that never report an unmeasured pass, sensible interpretation of any prompt, dials that change output, and a package that works after a plain unzip.

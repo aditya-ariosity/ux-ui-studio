@@ -6,7 +6,7 @@ UX/UI Studio is a skill for Claude Code, Claude apps, Codex and other agents tha
 
 It covers dashboards, AI products, expert tools, public and content sites, commerce and transaction flows, mobile apps, marketing pages, portfolios, brand assets, presentations and repairs to existing interfaces. It has no companion design skill to install.
 
-> Version **0.2.0** · [Changelog](ux-ui-studio/CHANGELOG.md) · MIT licence (bundled third-party material keeps its own licence; see [Licences and attribution](#licences-and-attribution))
+> Version **0.2.1** · [Changelog](ux-ui-studio/CHANGELOG.md) · MIT licence (bundled third-party data keeps its own licence; see [Licences](#licences))
 
 ---
 
@@ -50,7 +50,7 @@ ux-ui-studio/
 │   ├── visual-production.md     ├── brand-and-content.md
 │   ├── assets-and-charts.md     ├── implementation.md
 │   ├── verification.md          ├── evaluation-and-parity.md
-│   └── catalogs-and-attribution.md
+│   └── catalogs.md
 ├── scripts/
 │   ├── studio.py         # planner, catalogue search, chart specs (Python stdlib only)
 │   ├── prototype.py      # token-driven scaffold
@@ -118,7 +118,7 @@ cp -r ux-ui-studio/ux-ui-studio ~/.claude/skills/
 cp -r ux-ui-studio/ux-ui-studio .claude/skills/
 ```
 
-**Claude apps (claude.ai / desktop):** download `ux-ui-studio-v0.2.0.zip` from [Releases](https://github.com/aditya-ariosity/ux-ui-studio/releases) and upload it as a custom skill in Claude's skills settings.
+**Claude apps (claude.ai / desktop):** download `ux-ui-studio-v0.2.1.zip` from [Releases](https://github.com/aditya-ariosity/ux-ui-studio/releases) and upload it as a custom skill in Claude's skills settings.
 
 **Codex and other agents:** put the folder in the agent's skills directory, as its documentation describes. `agents/openai.yaml` supplies the display name, description and icon for OpenAI-based hosts.
 
@@ -176,11 +176,11 @@ There are 33 tests, including negative controls for the inspector and a licence-
 - The toolkit's image generators are optional and use Gemini only.
 - Catalogue entries are useful starting choices, not evidence that a style works better for a given industry. Product requirements override them.
 
-## Licences and attribution
+## Licences
 
-- **UX/UI Studio** (`SKILL.md`, references, planner, inspector, scaffold, tests): [MIT](LICENSE), © 2026 Aditya Sharma.
-- **Catalogue data, search modules and toolkit resources:** MIT, from Next Level Builder's [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill). The licence is kept at `ux-ui-studio/assets/catalog/LICENSE`, and the toolkit files keep their original author metadata. One toolkit folder, `ui-styling/`, ships an Apache-2.0 licence file.
+- **UX/UI Studio:** the workflow (`SKILL.md`), references, planner, inspector, scaffold and tests are original work, [MIT](LICENSE), © 2026 Aditya Sharma.
+- **Bundled third-party data:** the catalogue data and search modules in `assets/catalog/`, and the resources in `assets/toolkit/`, are third-party files from [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (Next Level Builder, MIT). They are included with their licence (`ux-ui-studio/assets/catalog/LICENSE`) and original author metadata, as that licence requires. One toolkit folder, `ui-styling/`, ships an Apache-2.0 licence file.
 - **Fonts:** SIL Open Font License 1.1, with each family's licence beside its files. Only families without a Reserved Font Name are subset.
 - **Other material:** libraries, fonts, imagery and services that the skill *recommends* keep their own licences and terms.
 
-Full provenance is in [`references/catalogs-and-attribution.md`](ux-ui-studio/references/catalogs-and-attribution.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Per-file licence details are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
