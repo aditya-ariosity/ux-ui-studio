@@ -185,22 +185,24 @@ In December 2026 we ran both skills on the same 12 everyday requests and compare
 - **Scoring:** every result was scored by an automated harness (Playwright, axe-core, layout and contrast checks, scripted user flows) and by a blind model judge that never saw which skill made what.
 - **Claim checks:** every claim each agent made about its own testing was checked against the recorded commands and their output.
 
+These figures are after a harness fix. The first scoring pass missed two kinds of server-backed apps and tested the wrong page for the Arabic request, which hurt both skills. Every run was rescored, and the affected requests were judged again.
+
 **Blind judging** (per request, counted only when the judge picked the same side in both screen orders)
 
 | | UI UX Pro Max | UX/UI Studio |
 |---|---|---|
-| Better visual craft | 4 | **8** |
+| Better visual craft | 2 | **10** |
 | Better working experience | 6 | 6 |
 
 **Automated checks** (11 renderable results each; neither skill produced a page for the chart request)
 
 | | UI UX Pro Max | UX/UI Studio |
 |---|---|---|
-| Form fields below 3:1 contrast | 22 | **0** |
+| Form fields below 3:1 contrast | 22 | **1** |
 | Serious axe accessibility issues | 4 | **1** |
 | Pages overflowing sideways at 360 px | 1 | **0** |
-| Console errors | 2 | **1** |
-| Scripted interaction tests passed | 52/71 (73%) | 43/61 (70%) |
+| Console errors | 0 | 0 |
+| Scripted interaction tests passed | 57/71 (80%) | 47/61 (77%) |
 
 **What each agent said about its own work**
 
@@ -216,8 +218,8 @@ In December 2026 we ran both skills on the same 12 everyday requests and compare
 - **Overstated checks:** in 5 of Studio's 26 testing claims, the check ran but the agent described it as more thorough than it was. For example, it said a page was checked "by hand" when it was scripted.
 
 **Read these numbers with care.**
-- **One run per request:** small gaps here are noise. Two Studio builds with identical instructions differed by 10 points on interaction tests in the same trial.
-- **Visual craft:** the 8–4 preference is not statistically significant at this sample size.
+- **One run per request:** small gaps here are noise. Two Studio builds with identical instructions differed by 10 low-contrast fields in the same trial, so a 3-point gap in interaction tests means nothing either way.
+- **Visual craft:** the 10–2 preference passes a sign test (p ≈ 0.04), but it is one of several comparisons, with no correction for that.
 - **Working experience:** a tie.
 - **The judge:** a model looking at screenshots and scripted walkthroughs, not people using the pages.
 
