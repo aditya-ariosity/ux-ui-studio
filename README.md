@@ -2,7 +2,7 @@
 
 **An agent skill that turns rough requests into a working, inspected interface.**
 
-UX/UI Studio is a skill for Claude Code, Claude apps, Codex and other agents that read `SKILL.md`. Give it an idea, a screenshot, a URL, a brief or an existing codebase. It works out the journey, settles a visual system, builds the screens and states, and then checks the result in a real browser before it calls the work done.
+UX/UI Studio is a skill for Claude Code, Claude apps, Chatgpt, Codex and other agents that read `SKILL.md`. Give it an idea, a screenshot, a URL, a brief or an existing codebase. It works out the journey, settles a visual system, builds the screens and states, and then checks the result in a real browser before it calls the work done.
 
 It covers dashboards, AI products, expert tools, public and content sites, commerce and transaction flows, mobile apps, marketing pages, portfolios, brand assets, presentations and repairs to existing interfaces. It has no companion design skill to install.
 
