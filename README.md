@@ -169,6 +169,58 @@ python3 -m unittest discover -s ux-ui-studio/scripts/tests
 
 There are 33 tests, including negative controls for the inspector and a licence-compliance check. The inspector tests are skipped when no Playwright browser is available.
 
+## Trial results: UX/UI Studio v0.2.1 vs UI UX Pro Max
+
+In December 2026 we ran both skills on the same 12 everyday requests and compared the results. The requests were deliberately loose, like a real user would type them:
+
+- "build me a dashboard for a small courier company to see which deliveries are late and do something about it"
+- "booking form for a dentist"
+- "customers keep abandoning this checkout, fix it"
+- "someone said our site isn't accessible, can you sort it"
+- "make this look premium"
+
+**How it was run**
+- **Same setup for both:** same model (Claude Opus 5.5, medium effort), same limits, one run per request per skill.
+- **Isolation:** each run had its own fresh, isolated Linux sandbox, and the order was locked and randomised.
+- **Scoring:** every result was scored by an automated harness (Playwright, axe-core, layout and contrast checks, scripted user flows) and by a blind model judge that never saw which skill made what.
+- **Claim checks:** every claim each agent made about its own testing was checked against the recorded commands and their output.
+
+**Blind judging** (per request, counted only when the judge picked the same side in both screen orders)
+
+| | UI UX Pro Max | UX/UI Studio |
+|---|---|---|
+| Better visual craft | 4 | **8** |
+| Better working experience | 6 | 6 |
+
+**Automated checks** (11 renderable results each; neither skill produced a page for the chart request)
+
+| | UI UX Pro Max | UX/UI Studio |
+|---|---|---|
+| Form fields below 3:1 contrast | 22 | **0** |
+| Serious axe accessibility issues | 4 | **1** |
+| Pages overflowing sideways at 360 px | 1 | **0** |
+| Console errors | 2 | **1** |
+| Scripted interaction tests passed | 52/71 (73%) | 43/61 (70%) |
+
+**What each agent said about its own work**
+
+| | UI UX Pro Max | UX/UI Studio |
+|---|---|---|
+| Claims that it checked or tested something | 7 | 26 |
+| Claims found false or partly false | 0 | 0 |
+| Checks run in a real browser (total) | 14 | 79 |
+| Skill actually used (of 12 requests) | 5 | 10 |
+
+- **How the agents checked:** with UI UX Pro Max the agent usually checked once. It often used a simulated browser (jsdom) or only confirmed that the code parsed, then asked the user to look. With Studio the agent built the states and checked them in a real browser.
+- **Cost:** Studio's thoroughness costs time. Its median run took 4.0 minutes against 2.1, and it used about twice the tokens.
+- **Overstated checks:** in 5 of Studio's 26 testing claims, the check ran but the agent described it as more thorough than it was. For example, it said a page was checked "by hand" when it was scripted.
+
+**Read these numbers with care.**
+- **One run per request:** small gaps here are noise. Two Studio builds with identical instructions differed by 10 points on interaction tests in the same trial.
+- **Visual craft:** the 8–4 preference is not statistically significant at this sample size.
+- **Working experience:** a tie.
+- **The judge:** a model looking at screenshots and scripted walkthroughs, not people using the pages.
+
 ## Known limits
 
 - The planner classifies requests by vocabulary, so phrasing it doesn't recognise falls back to a lower-confidence guess.
