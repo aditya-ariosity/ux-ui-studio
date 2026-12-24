@@ -224,6 +224,8 @@ These figures are after a harness fix. The first scoring pass missed two kinds o
 - **Working experience:** a tie.
 - **The judge:** a model looking at screenshots and scripted walkthroughs, not people using the pages.
 
+**Since the trial (v0.2.2):** Studio's one serious accessibility issue was low-contrast gold numerals on the "make this look premium" page. axe-core wasn't installed in that session, so contrast went unchecked. v0.2.2 added a contrast check of its own to the inspector, which runs even without axe. In 3 fresh runs of the same request, the agent caught its own low-contrast text in 2 runs and fixed it, and axe found 0 contrast issues in all 3 final pages.
+
 ## Known limits
 
 - The planner classifies requests by vocabulary, so phrasing it doesn't recognise falls back to a lower-confidence guess.
