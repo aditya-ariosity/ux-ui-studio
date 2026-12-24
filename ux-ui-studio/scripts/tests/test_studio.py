@@ -317,6 +317,18 @@ class StudioTests(unittest.TestCase):
         self.assertTrue(any(c.startswith("Hidden action") for c in default["observations"]["offscreen_controls"]))
         self.assertFalse(empty["executed"])  # a no-op state hook is not a checked state
 
+    def test_inspector_flags_low_contrast_text_without_axe(self):
+        page = """<!doctype html><html lang="en"><title>t</title><body style="background:#f5f0e6;color:#1c1a17">
+        <h1>Probe</h1><p>Readable body text</p><span style="color:#b8924a;font-size:13px">01</span>
+        <span style="color:#96753a;font-size:40px">Large gold</span><button disabled style="opacity:.5">Disabled</button>
+        <div style="background:linear-gradient(#000,#fff)"><span style="color:#777">Over gradient</span></div></body></html>"""
+        report = self._inspect(page, "--axe-path", str(self.project / "no-axe.js"))
+        contrast = report["runs"][0]["observations"]["contrast"]
+        self.assertTrue(report["axe"].startswith("not_available"))
+        self.assertEqual(report["status"], "findings")
+        self.assertEqual([x["text"] for x in contrast["low_contrast_text"]], ["01"])  # 2.55:1 small text fails; 3.77:1 at 40px passes the 3:1 large-text bar; disabled is exempt
+        self.assertEqual(contrast["indeterminate_elements"], 1)  # text over a gradient is never counted as passing
+
     def test_inspector_accepts_embedded_fonts(self):
         from prototype import font_resources
         _, css, _ = font_resources({"body": "Work Sans"})

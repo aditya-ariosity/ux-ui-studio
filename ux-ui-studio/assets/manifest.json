@@ -1,6 +1,6 @@
 {
   "name": "ux-ui-studio",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "release_status": "preview",
   "entrypoint": "../SKILL.md",
   "third_party": {

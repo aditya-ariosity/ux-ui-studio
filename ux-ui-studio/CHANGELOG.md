@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2 — 2026-12-24
+
+- `inspect.mjs` now measures text contrast itself on every run, with or without axe-core. Each visible text element is checked against the solid background behind it (alpha and opacity composited): below 4.5:1, or 3:1 for large text, it is a finding in `contrast.low_contrast_text`. Disabled controls are exempt. Text over images, gradients, filters or blend modes is counted as indeterminate, never as passing.
+- `SKILL.md`: fix every low-contrast item before delivery. Light metallic or pastel accents used for small text usually need a darker text shade.
+- New test: low-contrast text is caught without axe, large text uses the 3:1 bar, disabled controls are skipped, and gradient backgrounds are indeterminate.
+- Why: in a trial run, the agent shipped gold `#b8924a` numerals on cream (2.55:1) because axe-core wasn't installed, so contrast went unchecked.
+
 ## 0.2.1 — 2026-12-23
 
 Documentation only; no behaviour change.

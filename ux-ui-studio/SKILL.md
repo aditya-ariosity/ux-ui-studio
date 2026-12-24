@@ -2,7 +2,7 @@
 name: ux-ui-studio
 description: Design, build, repair, and review complete web, mobile, and desktop interfaces from rough ideas, screenshots, URLs, briefs, or code. Expand incomplete requests into a coherent journey, resolve visual systems, implement screens and states, source assets and charts, and inspect results. Use for "build this", "make it look good", "fix this UI", dashboards, AI products, websites, apps, brands, presentations, and UX audits. Includes catalogs, production workflows, stack guidance, and verification tools; no companion design skill is required.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # UX/UI Studio
@@ -96,7 +96,7 @@ Read [verification.md](references/verification.md). Open the actual build with a
 node "$STUDIO/scripts/inspect.mjs" --url "<preview-url>" --out "<inspection-dir>" [--widths 360,768,1440] [--states default,empty] [--dir rtl] [--color-scheme dark]
 ```
 
-It measures rendered font availability, off-screen controls (including actions hidden inside horizontal scrollers), page overflow, names, images, console/network failures, and runs axe-core when it can be resolved. A state whose hook is missing or changes nothing is reported as not executed. Exit codes: 0 captured, 1 findings, 3 blocked, 4 nothing executed.
+It measures rendered font availability, off-screen controls (including actions hidden inside horizontal scrollers), page overflow, names, images, console/network failures, text contrast against solid backgrounds (always, with or without axe; `contrast.low_contrast_text`), and runs axe-core when it can be resolved. Fix every low-contrast item before delivery; a light metallic or pastel accent used for small text usually needs a darker text shade, with the light tint kept for large display type or decoration. A state whose hook is missing or changes nothing is reported as not executed. Exit codes: 0 captured, 1 findings, 3 blocked, 4 nothing executed.
 
 The runner uses an available Playwright/browser installation. Do not automatically modify the OS. If unavailable, use host preview tools; otherwise mark rendering blocked while completing available checks. A missing check never passes.
 
