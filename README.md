@@ -2,7 +2,7 @@
 
 **An agent skill that turns rough requests into a working, inspected interface.**
 
-UX/UI Studio is a skill for Claude Code, Claude apps, Chatgpt, Codex and other agents that read `SKILL.md`. Give it an idea, a screenshot, a URL, a brief or an existing codebase. It works out the journey, settles a visual system, builds the screens and states, and then checks the result in a real browser before it calls the work done.
+UX/UI Studio is a skill for Claude Code, Claude apps, Chatgpt, Codex and other agents that read `SKILL.md`, and an [MCP server](mcp/README.md) for every other MCP client. Give it an idea, a screenshot, a URL, a brief or an existing codebase. It works out the journey, settles a visual system, builds the screens and states, and then checks the result in a real browser before it calls the work done.
 
 It covers dashboards, AI products, expert tools, public and content sites, commerce and transaction flows, mobile apps, marketing pages, portfolios, brand assets, presentations and repairs to existing interfaces. It has no companion design skill to install.
 
@@ -122,6 +122,14 @@ cp -r ux-ui-studio/ux-ui-studio .claude/skills/
 **Claude apps (claude.ai / desktop):** download `ux-ui-studio-v0.2.2.zip` from [Releases](https://github.com/aditya-ariosity/ux-ui-studio/releases) and upload it as a custom skill in Claude's skills settings.
 
 **Codex and other agents:** put the folder in the agent's skills directory, as its documentation describes. `agents/openai.yaml` supplies the display name, description and icon for OpenAI-based hosts.
+
+**Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…):** run it as an MCP server instead. The server ships the same workflow, references and tools:
+
+```bash
+uvx --from "git+https://github.com/aditya-ariosity/ux-ui-studio#subdirectory=mcp" ux-ui-studio-mcp
+```
+
+Per-client config is in [mcp/README.md](mcp/README.md).
 
 Once installed, ask for what you want ("build a dashboard for…", "fix this checkout", "review this page") and the agent loads the skill when the request matches. In Claude Code you can also call it by name.
 

@@ -1,0 +1,32 @@
+[project]
+name = "ux-ui-studio-mcp"
+version = "0.2.2"
+description = "MCP server for UX/UI Studio: design workflow, catalogue search, planning, scaffolding, chart specs and rendered inspection."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Aditya Sharma" }]
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.4,<3"]
+keywords = ["mcp", "ux", "ui", "design", "accessibility", "claude", "agent-skill"]
+
+[project.urls]
+Homepage = "https://github.com/aditya-ariosity/ux-ui-studio"
+
+[project.scripts]
+ux-ui-studio-mcp = "ux_ui_studio_mcp.server:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ux_ui_studio_mcp"]
+
+# Ship the skill folder inside the wheel so `uvx` installs work without a checkout.
+[tool.hatch.build.targets.wheel.force-include]
+"../ux-ui-studio" = "ux_ui_studio_mcp/skill"
+"../LICENSE" = "ux_ui_studio_mcp/LICENSE"
+"../THIRD_PARTY_NOTICES.md" = "ux_ui_studio_mcp/THIRD_PARTY_NOTICES.md"
+
+[tool.hatch.build]
+exclude = ["**/__pycache__", "**/*.pyc"]
