@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-12-27
+
+- New MCP server, `ux-ui-studio-mcp`, in the repository's `mcp/` folder, for MCP clients that don't load `SKILL.md` skills (Cursor, VS Code, Claude Desktop, Windsurf and others).
+  - Tools: `studio_read_guide`, `studio_plan`, `studio_search`, `studio_catalog`, `studio_chart_spec`, `studio_scaffold` and `studio_inspect`. They run this folder's scripts unchanged, so the server and the skill behave the same way.
+  - Prompt `ux_ui_studio`, plus resources for the workflow, the 9 references and the context template.
+  - The package bundles this skill folder. Install with `uvx --from "git+https://github.com/aditya-ariosity/ux-ui-studio#subdirectory=mcp" ux-ui-studio-mcp`.
+  - 15 end-to-end tests over stdio, including a real-browser render.
+- The skill's workflow, references and scripts are unchanged from 0.2.2; only the version number moved.
+
 ## 0.2.2 — 2026-12-24
 
 - `inspect.mjs` now measures text contrast itself on every run, with or without axe-core. Each visible text element is checked against the solid background behind it (alpha and opacity composited): below 4.5:1, or 3:1 for large text, it is a finding in `contrast.low_contrast_text`. Disabled controls are exempt. Text over images, gradients, filters or blend modes is counted as indeterminate, never as passing.

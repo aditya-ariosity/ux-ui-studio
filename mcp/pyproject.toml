@@ -1,6 +1,6 @@
 [project]
 name = "ux-ui-studio-mcp"
-version = "0.2.2"
+version = "0.3.0"
 description = "MCP server for UX/UI Studio: design workflow, catalogue search, planning, scaffolding, chart specs and rendered inspection."
 readme = "README.md"
 license = "MIT"

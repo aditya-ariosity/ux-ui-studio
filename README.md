@@ -6,7 +6,7 @@ UX/UI Studio is a skill for Claude Code, Claude apps, Chatgpt, Codex and other a
 
 It covers dashboards, AI products, expert tools, public and content sites, commerce and transaction flows, mobile apps, marketing pages, portfolios, brand assets, presentations and repairs to existing interfaces. It has no companion design skill to install.
 
-> Version **0.2.2** · [Changelog](ux-ui-studio/CHANGELOG.md) · MIT licence (bundled third-party data keeps its own licence; see [Licences](#licences))
+> Version **0.3.0** · [Changelog](ux-ui-studio/CHANGELOG.md) · MIT licence (bundled third-party data keeps its own licence; see [Licences](#licences))
 
 ---
 
@@ -119,7 +119,7 @@ cp -r ux-ui-studio/ux-ui-studio ~/.claude/skills/
 cp -r ux-ui-studio/ux-ui-studio .claude/skills/
 ```
 
-**Claude apps (claude.ai / desktop):** download `ux-ui-studio-v0.2.2.zip` from [Releases](https://github.com/aditya-ariosity/ux-ui-studio/releases) and upload it as a custom skill in Claude's skills settings.
+**Claude apps (claude.ai / desktop):** download `ux-ui-studio-v0.3.0.zip` from [Releases](https://github.com/aditya-ariosity/ux-ui-studio/releases) and upload it as a custom skill in Claude's skills settings.
 
 **Codex and other agents:** put the folder in the agent's skills directory, as its documentation describes. `agents/openai.yaml` supplies the display name, description and icon for OpenAI-based hosts.
 

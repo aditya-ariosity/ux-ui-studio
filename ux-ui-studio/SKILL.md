@@ -2,7 +2,7 @@
 name: ux-ui-studio
 description: Design, build, repair, and review complete web, mobile, and desktop interfaces from rough ideas, screenshots, URLs, briefs, or code. Expand incomplete requests into a coherent journey, resolve visual systems, implement screens and states, source assets and charts, and inspect results. Use for "build this", "make it look good", "fix this UI", dashboards, AI products, websites, apps, brands, presentations, and UX audits. Includes catalogs, production workflows, stack guidance, and verification tools; no companion design skill is required.
 metadata:
-  version: "0.2.2"
+  version: "0.3.0"
 ---
 
 # UX/UI Studio
