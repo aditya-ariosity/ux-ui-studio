@@ -1,0 +1,88 @@
+# Publishes the MCP server to PyPI, then lists it in the official MCP Registry.
+# No stored tokens: PyPI uses trusted publishing and the registry uses GitHub OIDC.
+name: Publish MCP server
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MCP_PUBLISHER_VERSION: v1.8.44
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+      - name: Check versions agree
+        run: |
+          python3 - <<'EOF'
+          import json, os, re, tomllib
+          py = tomllib.load(open("mcp/pyproject.toml", "rb"))["project"]["version"]
+          srv = json.load(open("mcp/server.json"))
+          skill = re.search(r'version:\s*"([^"]+)"', open("ux-ui-studio/SKILL.md").read()).group(1)
+          versions = {"pyproject": py, "server.json": srv["version"], "server.json package": srv["packages"][0]["version"], "SKILL.md": skill}
+          ref = os.environ.get("GITHUB_REF", "")
+          if ref.startswith("refs/tags/v"):
+              versions["tag"] = ref.removeprefix("refs/tags/v")
+          print(versions)
+          assert len(set(versions.values())) == 1, f"Versions disagree: {versions}"
+          readme = open("mcp/README.md").read()
+          assert f"mcp-name: {srv['name']}" in readme, "mcp/README.md lacks the mcp-name marker"
+          EOF
+      - name: Skill tests
+        run: python3 -m unittest discover -s ux-ui-studio/scripts/tests
+      - name: MCP server tests
+        working-directory: mcp
+        run: uv run python -m unittest discover -s tests -v
+
+  pypi:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - name: Build
+        working-directory: mcp
+        run: uv build --out-dir dist
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: mcp/dist
+          skip-existing: true
+
+  registry:
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - name: Wait for the version on PyPI
+        run: |
+          version=$(python3 -c "import json; print(json.load(open('mcp/server.json'))['version'])")
+          for i in $(seq 1 30); do
+            if curl -sf "https://pypi.org/pypi/ux-ui-studio-mcp/$version/json" > /dev/null; then echo "found $version"; exit 0; fi
+            sleep 10
+          done
+          echo "ux-ui-studio-mcp $version is not on PyPI"; exit 1
+      - name: Install mcp-publisher
+        run: |
+          curl -sSfL "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - name: Log in to the MCP Registry
+        run: ./mcp-publisher login github-oidc
+      - name: Publish to the MCP Registry
+        working-directory: mcp
+        run: ../mcp-publisher publish --skip-existing

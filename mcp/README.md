@@ -1,6 +1,8 @@
 # UX/UI Studio MCP server
 
-The [UX/UI Studio](../README.md) skill as an MCP server, for clients that don't load `SKILL.md` skills, such as Cursor, VS Code, Claude Desktop, Windsurf or a custom agent.
+<!-- mcp-name: io.github.aditya-ariosity/ux-ui-studio -->
+
+The [UX/UI Studio](https://github.com/aditya-ariosity/ux-ui-studio) skill as an MCP server, for clients that don't load `SKILL.md` skills, such as Cursor, VS Code, Claude Desktop, Windsurf or a custom agent.
 
 It gives the client the same eight-stage workflow, the reference guides and the skill's own tools. The tools call the skill's scripts unchanged, so the server and the skill always behave the same way. The skill folder ships inside the package; nothing else needs installing for the core tools.
 
@@ -120,4 +122,4 @@ There are 15 end-to-end tests. Each starts the server over stdio and drives it w
 
 ## Licence
 
-MIT, © 2026 Aditya Sharma, as for the rest of the repository. The bundled skill folder keeps its third-party notices. See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+MIT, © 2026 Aditya Sharma, as for the rest of the repository. The bundled skill folder keeps its third-party notices. See [THIRD_PARTY_NOTICES.md](https://github.com/aditya-ariosity/ux-ui-studio/blob/main/THIRD_PARTY_NOTICES.md).

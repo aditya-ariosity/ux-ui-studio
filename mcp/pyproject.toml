@@ -22,11 +22,8 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/ux_ui_studio_mcp"]
 
-# Ship the skill folder inside the wheel so `uvx` installs work without a checkout.
-[tool.hatch.build.targets.wheel.force-include]
-"../ux-ui-studio" = "ux_ui_studio_mcp/skill"
-"../LICENSE" = "ux_ui_studio_mcp/LICENSE"
-"../THIRD_PARTY_NOTICES.md" = "ux_ui_studio_mcp/THIRD_PARTY_NOTICES.md"
+# hatch_build.py bundles the skill folder and licences (see its docstring).
+[tool.hatch.build.hooks.custom]
 
 [tool.hatch.build]
 exclude = ["**/__pycache__", "**/*.pyc"]

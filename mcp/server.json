@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aditya-ariosity/ux-ui-studio",
+  "title": "UX/UI Studio",
+  "description": "Design, build and review interfaces: guided workflow, design catalogues and real-browser checks.",
+  "websiteUrl": "https://github.com/aditya-ariosity/ux-ui-studio/blob/main/mcp/README.md",
+  "repository": {
+    "url": "https://github.com/aditya-ariosity/ux-ui-studio",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "version": "0.3.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "ux-ui-studio-mcp",
+      "version": "0.3.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "UX_UI_STUDIO_NODE_MODULES",
+          "description": "Optional. A node_modules folder holding playwright (and optionally axe-core) for studio_inspect.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "UX_UI_STUDIO_BROWSER",
+          "description": "Optional. A browser binary for Playwright, such as an installed Chrome or Edge.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
