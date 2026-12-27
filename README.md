@@ -126,10 +126,10 @@ cp -r ux-ui-studio/ux-ui-studio .claude/skills/
 **Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…):** run it as an MCP server instead. The server ships the same workflow, references and tools:
 
 ```bash
-uvx --from "git+https://github.com/aditya-ariosity/ux-ui-studio#subdirectory=mcp" ux-ui-studio-mcp
+uvx ux-ui-studio-mcp
 ```
 
-Per-client config is in [mcp/README.md](mcp/README.md).
+It's on [PyPI](https://pypi.org/project/ux-ui-studio-mcp/) and in the official MCP Registry as `io.github.aditya-ariosity/ux-ui-studio`. Per-client config is in [mcp/README.md](mcp/README.md).
 
 Once installed, ask for what you want ("build a dashboard for…", "fix this checkout", "review this page") and the agent loads the skill when the request matches. In Claude Code you can also call it by name.
 

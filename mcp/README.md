@@ -35,16 +35,18 @@ Without Node or Playwright, `studio_inspect` returns `blocked`. It never returns
 
 ## Install
 
-Every client runs the same command. The first start takes a few seconds while uv downloads dependencies; after that it starts instantly.
+Every client runs the same command. The package is on [PyPI](https://pypi.org/project/ux-ui-studio-mcp/) and listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.aditya-ariosity/ux-ui-studio) as `io.github.aditya-ariosity/ux-ui-studio`. The first start takes a few seconds while uv downloads dependencies; after that it starts instantly.
 
 ```
-uvx --from "git+https://github.com/aditya-ariosity/ux-ui-studio#subdirectory=mcp" ux-ui-studio-mcp
+uvx ux-ui-studio-mcp
 ```
+
+To run the latest commit from GitHub instead: `uvx --from "git+https://github.com/aditya-ariosity/ux-ui-studio#subdirectory=mcp" ux-ui-studio-mcp`.
 
 **Claude Code**
 
 ```bash
-claude mcp add ux-ui-studio -- uvx --from "git+https://github.com/aditya-ariosity/ux-ui-studio#subdirectory=mcp" ux-ui-studio-mcp
+claude mcp add ux-ui-studio -- uvx ux-ui-studio-mcp
 ```
 
 Claude Code also loads the skill directly (see the main README). Use one or the other, not both.
@@ -56,7 +58,7 @@ Claude Code also loads the skill directly (see the main README). Use one or the 
   "mcpServers": {
     "ux-ui-studio": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/aditya-ariosity/ux-ui-studio#subdirectory=mcp", "ux-ui-studio-mcp"]
+      "args": ["ux-ui-studio-mcp"]
     }
   }
 }
@@ -70,7 +72,7 @@ Claude Code also loads the skill directly (see the main README). Use one or the 
     "ux-ui-studio": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/aditya-ariosity/ux-ui-studio#subdirectory=mcp", "ux-ui-studio-mcp"]
+      "args": ["ux-ui-studio-mcp"]
     }
   }
 }
@@ -81,10 +83,10 @@ Claude Code also loads the skill directly (see the main README). Use one or the 
 ```toml
 [mcp_servers.ux-ui-studio]
 command = "uvx"
-args = ["--from", "git+https://github.com/aditya-ariosity/ux-ui-studio#subdirectory=mcp", "ux-ui-studio-mcp"]
+args = ["ux-ui-studio-mcp"]
 ```
 
-**From a local checkout:** replace the `uvx ...` command with `uv run --directory /path/to/ux-ui-studio/mcp ux-ui-studio-mcp`.
+**From a local checkout:** replace `uvx ux-ui-studio-mcp` with `uv run --directory /path/to/ux-ui-studio/mcp ux-ui-studio-mcp`.
 
 ## Using it
 
