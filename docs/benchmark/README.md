@@ -75,7 +75,7 @@ The judge was also asked to guess which setup made each output, to check the bli
 
 ## Screenshots
 
-Desktop view (1440 px) of each output as the harness captured it, cropped to the first screen. Pro Max is on the left and Studio on the right. b07 has no screenshots, because neither output was renderable.
+Desktop view (1440 px) of each output as the harness captured it, scaled down; long pages are shown in full. Pro Max is on the left and Studio on the right. b07 has no screenshots, because neither output was renderable.
 
 | # | UI UX Pro Max | UX/UI Studio v0.2.1 |
 |---|---|---|
