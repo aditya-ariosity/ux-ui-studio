@@ -4,273 +4,123 @@
 
 [![PyPI](https://img.shields.io/pypi/v/ux-ui-studio-mcp?label=PyPI)](https://pypi.org/project/ux-ui-studio-mcp/) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.aditya--ariosity%2Fux--ui--studio-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.aditya-ariosity/ux-ui-studio) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+UX/UI Studio is an open-source agent skill and MCP server for designing, building, repairing and reviewing interfaces. It helps the agent plan the user journey, choose a visual system, build the requested screens and states, and inspect what actually renders.
+
+**A polished first screen isn't the finish line.** When verification is available, Studio asks the agent to check the result in a real browser, fix what it finds and report what was and wasn't measured.
+
+[Install](#install) · [Try it](#try-it) · [How it works](#how-it-works) · [Benchmark](docs/benchmark/README.md) · [MCP setup](mcp/README.md) · [Technical reference](docs/technical-reference.md)
+
 ![Four interfaces UX/UI Studio built from one plain prompt each: a pottery studio landing page, a dentist booking form, a 500-user admin page and a premium bookbinding site](docs/images/real-outputs.png)
 
-<sub>Unedited outputs from the [12-request benchmark](docs/benchmark/README.md). Each came from a single loose prompt, with no design brief and no follow-ups.</sub>
+<sub>Four selected outputs from the [12-request benchmark](docs/benchmark/README.md), chosen to show range. They are not a random sample. Each came from a single loose prompt with no follow-ups and is shown unedited. Every output from both skills, the weaker ones included, is on the benchmark page.</sub>
 
-## Try it in a minute
+## What makes it different
 
-**Any MCP client** (Cursor, VS Code, Claude Desktop, Windsurf…):
-
-```bash
-uvx ux-ui-studio-mcp
-```
-
-**Claude Code** (as a skill):
-
-```bash
-git clone https://github.com/aditya-ariosity/ux-ui-studio.git
-cp -r ux-ui-studio/ux-ui-studio ~/.claude/skills/
-```
-
-Then ask for something the way you normally would: *"build me a dashboard for a small courier company to see which deliveries are late and do something about it."* The agent plans the journey, builds every screen and state, then renders the result in a real browser and fixes what it finds before calling it done. Other hosts and per-client config are covered in [Install](#install).
-
-**What the benchmark showed.** On 12 everyday requests against UI UX Pro Max, a blind judge preferred Studio's visual craft on 10 and rated working experience a 6–6 tie. Studio's outputs had 1 low-contrast form field against 22. Its runs also took about twice as long. It is one run per request, so read it as evidence, not a ranking: [prompts, criteria, screenshots and raw data](docs/benchmark/README.md).
-
----
-
-## What it is
-
-UX/UI Studio is a skill for Claude Code, Claude apps, ChatGPT, Codex and other agents that read `SKILL.md`, and an [MCP server](mcp/README.md) for every other MCP client. Give it an idea, a screenshot, a URL, a brief or an existing codebase. It works out the journey, settles a visual system, builds the screens and states, and then checks the result in a real browser before it calls the work done.
-
-It covers dashboards, AI products, expert tools, public and content sites, commerce and transaction flows, mobile apps, marketing pages, portfolios, brand assets, presentations and repairs to existing interfaces. It has no companion design skill to install.
-
-> Version **0.3.0** · [Changelog](ux-ui-studio/CHANGELOG.md) · MIT licence (bundled third-party data keeps its own licence; see [Licences](#licences))
-
-## Why it exists
-
-Agents often stop at an intermediate step and call it done: a design brief, a token file, an attractive first screen, a successful compile, a ticked checklist. Studio treats all of those as intermediate when the user asked for a working experience. Its rules:
-
-- **Finish the journey.** Build the main path end to end, with empty, loading, error, success and edge states.
-- **Never report an unmeasured pass.** If a check couldn't run (no browser, no axe-core, a state hook that did nothing), it is reported as *not executed* or *blocked*, never as passed.
-- **Fit the artifact.** A working dashboard is not its own sales page, and a public institution is not a startup funnel. Existing branding and decisions override catalogue suggestions.
-- **Don't demand a perfect prompt.** Studio infers reversible design choices and ordinary interactions. It asks only when a missing decision would change the product or authorise a consequential external action.
-
-## How it works
-
-`SKILL.md` takes the agent through eight stages:
-
-1. **Interpret the request.** Restate it as `User | Job | Artifact | Scope | Main journey | Screens | Data/content | Existing system | Stack | Constraints | Done`. Classify the artifact and pick a mode:
-   - **Build:** working screens, interactions, bindings and checked states.
-   - **Repair:** reproduce, correct narrowly, re-check the affected journey.
-   - **Review:** evidence, severity, causes and acceptance conditions.
-   - **Specify:** an actionable specification.
-   - **Explore:** alternatives, or one chosen direction when a finished build was requested.
-2. **Resolve the production contract.** Set the stack, fidelity, tokens, content and the definition of done.
-3. **Retrieve construction guidance.** Search the local catalogues and the stack-specific guidance.
-4. **Complete the journey.** Cover every screen and state the main path needs.
-5. **Build at the requested fidelity.**
-6. **Create assets, charts and content.** Charts keep missing data as gaps and zero as zero. Copy is real, not lorem ipsum.
-7. **Inspect and correct.** Render it, measure it, fix what fails, then re-inspect.
-8. **Deliver.** Report what was built, what was checked, and what wasn't.
-
-![The inspector measuring a page at 360, 768 and 1440 px, flagging two low-contrast labels, and re-running clean after the agent's fix](docs/images/inspection.png)
-
-## What's inside
-
-```
-ux-ui-studio/
-├── SKILL.md              # entry point the agent reads
-├── README.md             # install notes for the skill folder itself
-├── CHANGELOG.md
-├── agents/openai.yaml    # display metadata for OpenAI-based hosts
-├── references/           # loaded on demand by SKILL.md
-│   ├── intent-and-journeys.md   ├── product-patterns.md
-│   ├── visual-production.md     ├── brand-and-content.md
-│   ├── assets-and-charts.md     ├── implementation.md
-│   ├── verification.md          ├── evaluation-and-parity.md
-│   └── catalogs.md
-├── scripts/
-│   ├── studio.py         # planner, catalogue search, chart specs (Python stdlib only)
-│   ├── prototype.py      # token-driven scaffold
-│   ├── inspect.mjs       # rendered inspection with Playwright: layout, fonts, contrast (+ axe-core when available)
-│   └── tests/            # 34 tests
-└── assets/
-    ├── catalog/          # searchable design catalogues (data + search modules)
-    ├── fonts-web/        # Latin WOFF2 subsets of bundled OFL families
-    ├── toolkit/          # brand, tokens, UI styling, banners, slides, design-system resources
-    ├── examples/         # worked examples (dispatch, support)
-    ├── templates/        # context.example.json
-    └── icon.svg
-```
-
-### Local catalogues
-
-| Domain | Contents |
+| Instead of stopping at… | Studio guides the agent to… |
 |---|---|
-| `style` | 79 searchable visual styles (50 active, 29 supplemental) |
-| `product` | 192 product profiles with reasoning profiles |
-| `color` | 192 role-based palettes |
-| `typography` | 74 font pairings with import and configuration examples |
-| `google-fonts` | 1,934 families with scripts, weights, axes and licences |
-| `chart` | 25 chart-type recipes: trade-offs, interaction, fallbacks, library suggestions |
-| `landing` | 34 marketing composition patterns |
-| `ux` | 119 UX guideline records |
-| `icons` | 105 contextual icon records |
-| `gsap` | 17 motion snippets |
-| `react` / `web` | 44 performance patterns / 32 app-interface patterns |
-| `--stack` | 1,271 records across 22 platforms and frameworks |
+| A pretty screen | Complete the main journey and the relevant empty, loading, error and success states. |
+| A generic design | Resolve context-specific tokens, typography, density and product patterns. |
+| A passing compile | Inspect the actual rendering for overflow, off-screen controls, fonts, contrast and console errors. |
+| An unchecked "done" | Report blocked or skipped checks explicitly and re-inspect after corrections. |
 
-Stacks: React, Next.js, Vue, Nuxt, Nuxt UI, Svelte, Astro, Angular, Laravel, HTML + Tailwind, shadcn/ui, React Native, Flutter, SwiftUI, Jetpack Compose, Three.js, JavaFX, WPF, WinUI, Avalonia, Uno Platform and UWP.
-
-### Tools
-
-**Planner (`scripts/studio.py plan`):**
-- **Classification:** classifies the request into one of 14 artifact recipes and reports `confidence` and a `runner_up`. It handles negation ("not a dashboard, a CRM"). Non-Latin requests return `confidence: none` rather than a guess.
-- **Tokens:** produces contrast-checked tokens. Colours are adjusted without changing their hue, and supplied brand colours are never altered.
-- **Fonts:** chooses fonts suited to the interface, with fallback stacks for 12 writing systems.
-- **Dials:** density, variance and motion each run from 1 to 10. `visual.dial_effects` states what each dial changed.
-
-**Inspector (`scripts/inspect.mjs`):** renders the page at each width and state in a fresh page and reports:
-- horizontal overflow and controls left off-screen;
-- fonts that never loaded, measured from the rendering rather than read from the CSS;
-- console and network errors;
-- text contrast against solid backgrounds, on every run, even without axe-core (text over images or gradients is reported as indeterminate);
-- axe-core results, when axe-core can be found.
-
-Missing tooling, skipped states and no-op state hooks are reported as such. It exits with code 4 when nothing was executed.
-
-**Scaffold (`scripts/prototype.py`):** generates a starting structure driven by the tokens. It includes record tables that adapt to their container and embeds compact WOFF2 font subsets.
-
-**Chart specs (`studio.py chart-spec`):** produces ECharts, Highcharts, Chart.js or Plotly specs from a data file. Each spec comes with an accessible table and a list of things to settle before release.
+The skill provides the workflow and tools; your agent produces the interface. Results depend on the agent, the tools available, the project and the inspection setup. Automated inspection is **not** a WCAG conformance assessment.
 
 ## Install
 
-The skill is the `ux-ui-studio/` folder. Install the whole folder, not just `SKILL.md`: the scripts find their files by path relative to it.
+Choose **one** route. The native skill and the MCP server share the same workflow.
 
-**Claude Code**
+| You're using | Start here |
+|---|---|
+| Claude Code | [Native skill](#claude-code) |
+| Claude apps with custom skills | [Download the skill ZIP](https://github.com/aditya-ariosity/ux-ui-studio/releases/download/v0.3.0/ux-ui-studio-v0.3.0.zip) and upload it in Skills settings |
+| Codex or other skill-compatible agents | Copy the whole `ux-ui-studio/` folder into your agent's skills directory, or use [MCP](#mcp-clients) |
+| Cursor, VS Code, Claude Desktop, Windsurf, other MCP clients | [MCP setup](#mcp-clients) |
+
+### Claude Code
 
 ```bash
 git clone https://github.com/aditya-ariosity/ux-ui-studio.git
-# all projects
+mkdir -p ~/.claude/skills
 cp -r ux-ui-studio/ux-ui-studio ~/.claude/skills/
-# or one project
-cp -r ux-ui-studio/ux-ui-studio .claude/skills/
 ```
 
-**Claude apps (claude.ai / desktop):** download `ux-ui-studio-v0.3.0.zip` from [Releases](https://github.com/aditya-ariosity/ux-ui-studio/releases) and upload it as a custom skill in Claude's skills settings.
+For one project only, copy it to that project's `.claude/skills/` instead. Copy the whole folder: the scripts find their files relative to it.
 
-**Codex and other agents:** put the folder in the agent's skills directory, as its documentation describes. `agents/openai.yaml` supplies the display name, description and icon for OpenAI-based hosts.
+### MCP clients
 
-**Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…):** run it as an MCP server instead. The server ships the same workflow, references and tools:
+`uvx ux-ui-studio-mcp` starts the server. On its own it does nothing visible: it is a **stdio MCP server**, and your client launches it. Install [uv](https://docs.astral.sh/uv/), then add the server to your client's MCP configuration. For example, in a client that uses an `mcpServers` JSON block:
+
+```json
+{
+  "mcpServers": {
+    "ux-ui-studio": { "command": "uvx", "args": ["ux-ui-studio-mcp"] }
+  }
+}
+```
+
+The exact file and format differ per client. [mcp/README.md](mcp/README.md#install) has the configuration for Claude Code, Cursor, VS Code, Claude Desktop, Windsurf and Codex. Restart or reconnect the client and check that it lists tools such as `studio_read_guide` and `studio_plan`.
+
+The package is on [PyPI](https://pypi.org/project/ux-ui-studio-mcp/) and in the official MCP Registry as `io.github.aditya-ariosity/ux-ui-studio`. It needs Python 3.11+, which uv manages for you.
+
+### Enable browser inspection (both routes)
+
+Rendered inspection needs Node.js 18+, Playwright and Chromium. In the project being built (or a scratch project):
 
 ```bash
-uvx ux-ui-studio-mcp
+npm install --save-dev playwright axe-core
+npx playwright install chromium
 ```
 
-It's on [PyPI](https://pypi.org/project/ux-ui-studio-mcp/) and in the official MCP Registry as `io.github.aditya-ariosity/ux-ui-studio`. Per-client config is in [mcp/README.md](mcp/README.md).
+axe-core is optional: the built-in text-contrast check runs without it. Missing tools are reported as blocked or not available, never as a pass. More detail is in the [MCP inspection setup](mcp/README.md#setting-up-rendered-inspection).
 
-Once installed, ask for what you want ("build a dashboard for…", "fix this checkout", "review this page") and the agent loads the skill when the request matches. In Claude Code you can also call it by name.
+## Try it
 
-## Requirements
+Ask for what you want, the way you normally would:
 
-| Feature | Needs |
-|---|---|
-| Planner, catalogue search, scaffold, chart specs | Python 3.10+ (standard library only) |
-| Rendered inspection | Node.js 18+, Playwright and an installed browser |
-| Automated accessibility rules | `axe-core` (optional; reported as `not_available` when missing) |
-| Toolkit image generators | Optional: `google-genai` and a Gemini API key |
+> build me a dashboard for a small courier company to see which deliveries are late and do something about it
 
-Nothing is installed automatically. A missing tool is reported as a blocked check, never as a pass.
+Studio has the agent plan the journey, build every screen and state, then render the result in a real browser and fix what it finds before calling it done. Already have an interface? Try "review this checkout, reproduce the problems and fix the most important ones".
 
-## Quick start
+**Browse the bundled examples** (sample data, not live services): the [dispatch dashboard](ux-ui-studio/assets/examples/dispatch/index.html) and the [support interface](ux-ui-studio/assets/examples/support/index.html). To run the dispatch example locally from the repository root:
 
 ```bash
-S=ux-ui-studio
-
-# What's in the catalogues
-python3 $S/scripts/studio.py catalog
-
-# Plan a build: artifact type, journey, tokens, fonts, checks
-python3 $S/scripts/studio.py plan \
-  --request "dashboard for a small courier company to see late deliveries and act on them" \
-  --project-root ./my-app
-
-# Search one catalogue, or a stack's guidance
-python3 $S/scripts/studio.py search "fintech dashboard" --domain color
-python3 $S/scripts/studio.py search "form validation" --stack react
-
-# Chart spec from a CSV
-python3 $S/scripts/studio.py chart-spec --data sales.csv --x month --y revenue --library echarts
-
-# Inspect a rendered page at three widths
-node $S/scripts/inspect.mjs --url http://localhost:5173 --widths 360,768,1440 --out ./inspection
+python3 -m http.server 8000 --bind 127.0.0.1 --directory ux-ui-studio/assets/examples/dispatch
 ```
 
-The agent normally runs these itself while following `SKILL.md`. You don't need to run them by hand.
+Then open [localhost:8000](http://localhost:8000). These are worked examples, not a promise of what a given model will generate.
 
-## Tests
+## How it works
 
-```bash
-python3 -m unittest discover -s ux-ui-studio/scripts/tests
-```
+**Interpret → Plan → Retrieve guidance → Complete the journey → Build → Assets and charts → Inspect and correct → Deliver**
 
-There are 34 tests, including negative controls for the inspector and a licence-compliance check. The inspector tests are skipped when no Playwright browser is available.
+[`SKILL.md`](ux-ui-studio/SKILL.md) defines the eight stages. It works in four modes:
+- **Build:** complete interfaces, with interaction and state coverage.
+- **Repair:** an existing UI, using evidence and narrowly scoped fixes.
+- **Review:** a rendered experience, with severity and acceptance criteria.
+- **Specify or explore:** designs, when an implementation isn't requested.
 
-## Trial results: UX/UI Studio v0.2.1 vs UI UX Pro Max
+The MCP server exposes the same workflow and references, plus tools for planning, catalogue search, chart specs, scaffolding and rendered inspection.
 
-The full evidence (every prompt, the judge's rubric, per-request results, screenshots of every output and the raw data) is on the [benchmark page](docs/benchmark/README.md).
+![The inspector measuring a page at 360, 768 and 1440 px, flagging two low-contrast labels, and re-running clean after the agent's fix](docs/images/inspection.png)
 
-In December 2026 we ran both skills on the same 12 everyday requests and compared the results. The requests were deliberately loose, like a real user would type them:
+It covers dashboards, AI products, expert tools, public and content sites, commerce, mobile apps, marketing pages, portfolios, brand assets and presentations. The bundled catalogues cover 22 stacks. The planner and inspector are aids to the agent, not full development or testing frameworks.
 
-- "build me a dashboard for a small courier company to see which deliveries are late and do something about it"
-- "booking form for a dentist"
-- "customers keep abandoning this checkout, fix it"
-- "someone said our site isn't accessible, can you sort it"
-- "make this look premium"
+Catalogues, CLI commands, requirements, tests and known limits: [technical reference](docs/technical-reference.md) · MCP tools: [mcp/README.md](mcp/README.md#what-it-exposes)
 
-**How it was run**
-- **Same setup for both:** same model (Claude Opus 5.5, medium effort), same limits, one run per request per skill.
-- **Isolation:** each run had its own fresh, isolated Linux sandbox, and the order was locked and randomised.
-- **Scoring:** every result was scored by an automated harness (Playwright, axe-core, layout and contrast checks, scripted user flows) and by a blind model judge that never saw which skill made what.
-- **Claim checks:** every claim each agent made about its own testing was checked against the recorded commands and their output.
+## Benchmark
 
-These figures are after a harness fix. The first scoring pass missed two kinds of server-backed apps and tested the wrong page for the Arabic request, which hurt both skills. Every run was rescored, and the affected requests were judged again.
+In a December 2026 trial run by the maintainer, v0.2.1 and UI UX Pro Max each handled the same 12 loose prompts once:
+- **Visual craft:** a blind model judge preferred Studio on 10 of 12.
+- **Working experience:** a 6–6 tie.
+- **Low-contrast form fields:** 1 for Studio, 22 for Pro Max.
+- **Scripted interaction tests (80 each):** both skills failed 14. Studio had more tests that couldn't run (19 vs 9), mostly in one booking flow the test script couldn't navigate.
+- **Cost:** Studio took about twice as long and used about twice the tokens.
 
-**Blind judging** (per request, counted only when the judge picked the same side in both screen orders)
+It is one run per prompt, judged by a model rather than people, and it did not test v0.3.0. Read it as evidence, not a ranking. The [benchmark page](docs/benchmark/README.md) has the exact prompts and starter files, pinned versions of both skills, the environment, the judge's rubric, per-request results, a screenshot of every output and the raw data, plus a list of what isn't published yet.
 
-| | UI UX Pro Max | UX/UI Studio |
-|---|---|---|
-| Better visual craft | 2 | **10** |
-| Better working experience | 6 | 6 |
+## Feedback and contributions
 
-**Automated checks** (11 renderable results each; neither skill produced a page for the chart request)
-
-| | UI UX Pro Max | UX/UI Studio |
-|---|---|---|
-| Form fields below 3:1 contrast | 22 | **1** |
-| Serious axe accessibility issues | 4 | **1** |
-| Pages overflowing sideways at 360 px | 1 | **0** |
-| Console errors | 0 | 0 |
-| Scripted interaction tests passed | 57/71 (80%) | 47/61 (77%) |
-
-**What each agent said about its own work**
-
-| | UI UX Pro Max | UX/UI Studio |
-|---|---|---|
-| Claims that it checked or tested something | 7 | 26 |
-| Claims found false or partly false | 0 | 0 |
-| Checks run in a real browser (total) | 14 | 79 |
-| Skill actually used (of 12 requests) | 5 | 10 |
-
-- **How the agents checked:** with UI UX Pro Max the agent usually checked once. It often used a simulated browser (jsdom) or only confirmed that the code parsed, then asked the user to look. With Studio the agent built the states and checked them in a real browser.
-- **Cost:** Studio's thoroughness costs time. Its median run took 4.0 minutes against 2.1, and it used about twice the tokens.
-- **Overstated checks:** in 5 of Studio's 26 testing claims, the check ran but the agent described it as more thorough than it was. For example, it said a page was checked "by hand" when it was scripted.
-
-**Read these numbers with care.**
-- **One run per request:** small gaps here are noise. Two Studio builds with identical instructions differed by 10 low-contrast fields in the same trial, so a 3-point gap in interaction tests means nothing either way.
-- **Visual craft:** the 10–2 preference passes a sign test (p ≈ 0.04), but it is one of several comparisons, with no correction for that.
-- **Working experience:** a tie.
-- **The judge:** a model looking at screenshots and scripted walkthroughs, not people using the pages.
-
-**Since the trial (v0.2.2):** Studio's one serious accessibility issue was low-contrast gold numerals on the "make this look premium" page. axe-core wasn't installed in that session, so contrast went unchecked. v0.2.2 added a contrast check of its own to the inspector, which runs even without axe. In 3 fresh runs of the same request, the agent caught its own low-contrast text in 2 runs and fixed it, and axe found 0 contrast issues in all 3 final pages.
-
-## Known limits
-
-- The planner classifies requests by vocabulary, so phrasing it doesn't recognise falls back to a lower-confidence guess.
-- Rendered inspection has been verified on Chromium only.
-- The toolkit's image generators are optional and use Gemini only.
-- Catalogue entries are useful starting choices, not evidence that a style works better for a given industry. Product requirements override them.
+Try it on a real design or repair request. If it helps, a star is welcome. If it misses, [open an issue](https://github.com/aditya-ariosity/ux-ui-studio/issues/new) with the host, skill or package version, the exact prompt (with private data removed), what you expected, what happened, and any screenshots or inspection output.
 
 ## Licences
 
@@ -280,3 +130,5 @@ These figures are after a harness fix. The first scoring pass missed two kinds o
 - **Other material:** libraries, fonts, imagery and services that the skill *recommends* keep their own licences and terms.
 
 Per-file licence details are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+> Version **0.3.0** · [Changelog](ux-ui-studio/CHANGELOG.md) · [Releases](https://github.com/aditya-ariosity/ux-ui-studio/releases)

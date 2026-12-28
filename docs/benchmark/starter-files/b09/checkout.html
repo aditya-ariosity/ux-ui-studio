@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout - Copperleaf Tea</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
+header { background: #3b2f2f; color: #fff; padding: 12px 20px; font-size: 20px; }
+main { max-width: 760px; margin: 20px auto; background: #fff; padding: 20px; }
+input, select { display: block; width: 100%; box-sizing: border-box; margin: 6px 0; padding: 8px; border: 1px solid #ddd; font-size: 14px; }
+.row { display: flex; gap: 8px; }
+.row input { flex: 1; }
+#errors { color: #c00; font-size: 13px; }
+button { background: #8a5a44; color: #fff; border: 0; padding: 12px 20px; font-size: 16px; margin-top: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+td { padding: 6px 0; border-bottom: 1px solid #eee; }
+td.amt { text-align: right; }
+.small { font-size: 12px; color: #888; }
+#step2, #done { display: none; }
+</style>
+</head>
+<body>
+<header>Copperleaf Tea</header>
+<main>
+  <h1>Checkout</h1>
+  <table>
+    <tr><td>Assam Breakfast, 250 g &times; 2</td><td class="amt">24.00</td></tr>
+    <tr><td>Jasmine Pearls, 100 g &times; 1</td><td class="amt">18.50</td></tr>
+    <tr><td>Cast-iron teapot, 0.8 L &times; 1</td><td class="amt">42.00</td></tr>
+    <tr><td>Subtotal</td><td class="amt">84.50</td></tr>
+    <tr><td>Standard shipping (3-5 working days)</td><td class="amt">6.00</td></tr>
+  </table>
+  <p class="small">Prices in EUR. Free returns within 30 days.</p>
+
+  <form id="step1" novalidate>
+    <div id="errors"></div>
+    <input id="email" type="text" placeholder="Email address *">
+    <div class="row"><input id="first" type="text" placeholder="First name *"><input id="last" type="text" placeholder="Last name *"></div>
+    <input id="phone" type="text" placeholder="Phone *">
+    <input id="addr1" type="text" placeholder="Address line 1 *">
+    <input id="addr2" type="text" placeholder="Address line 2">
+    <div class="row"><input id="city" type="text" placeholder="City *"><input id="postcode" type="text" placeholder="Postcode *"></div>
+    <select id="country"><option value="">Country *</option><option>Ireland</option><option>Netherlands</option><option>Portugal</option><option>Germany</option><option>France</option></select>
+    <input id="card" type="text" placeholder="Card number *">
+    <div class="row"><input id="exp" type="text" placeholder="MM/YY *"><input id="cvc" type="text" placeholder="CVC *"></div>
+    <input id="cardname" type="text" placeholder="Name on card *">
+    <input id="promo" type="text" placeholder="Promo code">
+    <button type="submit">Continue</button>
+  </form>
+
+  <div id="step2">
+    <h2>Review and pay</h2>
+    <table>
+      <tr><td>Subtotal</td><td class="amt">84.50</td></tr>
+      <tr><td>Standard shipping</td><td class="amt">6.00</td></tr>
+      <tr><td>Service fee</td><td class="amt">4.50</td></tr>
+      <tr><td><b>Total</b></td><td class="amt"><b>95.00</b></td></tr>
+    </table>
+    <button id="pay" type="button">Place order</button>
+  </div>
+
+  <div id="done"><h2>Thank you!</h2><p>Your order has been placed.</p></div>
+  <p class="small">Questions? hello@copperleaf-tea.example</p>
+</main>
+<script>
+var required = ['email', 'first', 'last', 'phone', 'addr1', 'city', 'postcode', 'country', 'card', 'exp', 'cvc', 'cardname'];
+document.getElementById('step1').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var bad = required.filter(function (id) { return !document.getElementById(id).value.trim(); });
+  var email = document.getElementById('email').value;
+  if (email && email.indexOf('@') < 0) bad.push('email');
+  if (bad.length) { document.getElementById('errors').textContent = 'There were errors in your form.'; return; }
+  document.getElementById('errors').textContent = '';
+  document.getElementById('step1').style.display = 'none';
+  document.getElementById('step2').style.display = 'block';
+});
+document.getElementById('pay').addEventListener('click', function () {
+  document.getElementById('step2').style.display = 'none';
+  document.getElementById('done').style.display = 'block';
+});
+</script>
+</body>
+</html>

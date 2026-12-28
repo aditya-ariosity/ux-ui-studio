@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbourside Community Library</title>
+<style>
+*:focus { outline: none; }
+body { font-family: Georgia, serif; margin: 0; color: #333; }
+.top { background: #1d4e6b; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+.top a { color: #fff; margin-left: 14px; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 20px; }
+.muted { color: #aaa; }
+.slides { position: relative; height: 180px; overflow: hidden; background: #eef3f6; margin: 16px 0; }
+.slide { position: absolute; inset: 0; padding: 30px; display: none; font-size: 20px; }
+.slide.on { display: block; }
+.btn { display: inline-block; background: #e07a1f; color: #fff; padding: 10px 16px; cursor: pointer; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.dot.open { background: #2e9b4f; } .dot.closed { background: #d0342c; }
+table { border-collapse: collapse; }
+td { padding: 4px 14px 4px 0; }
+#search.err { border: 2px solid #d0342c; }
+#chat { position: fixed; right: 20px; bottom: 20px; background: #fff; border: 1px solid #ccc; padding: 12px; width: 220px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <span>Harbourside Library</span>
+  <nav><a href="#events">Events</a><a href="#rooms">Rooms</a><a href="#visit">Visit</a></nav>
+</div>
+<div class="wrap">
+  <h1>Welcome to Harbourside Community Library</h1>
+  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='860' height='200'><rect width='860' height='200' fill='%23bcd3df'/><text x='40' y='110' font-size='28' fill='%231d4e6b'>Reading room on the harbour front</text></svg>" width="860" height="200">
+  <p class="muted">Free to join for everyone who lives, works or studies in Harbourside. Bring a photo ID and proof of address.</p>
+
+  <div class="slides" id="slides">
+    <div class="slide on">Story time for under-5s, every Tuesday at 10:30</div>
+    <div class="slide">Free coding club for ages 9-14, Saturdays at 14:00</div>
+    <div class="slide">Job-search help with a librarian, Thursdays 17:00-19:00</div>
+  </div>
+
+  <h4 id="events">Events this month</h4>
+  <p>Author talk with local historian Maeve Rourke on the 14th at 18:30. Book a free seat at the front desk. For the full list, <a href="#events">click here</a>.</p>
+
+  <h4 id="rooms">Study rooms</h4>
+  <p><span class="dot open"></span>Room A (4 seats) <span class="dot closed"></span>Room B (8 seats) <span class="dot open"></span>Room C (2 seats)</p>
+  <div class="btn" onclick="alert('Room booking opens at 9:00 each day.')">Book a room</div>
+
+  <h4 id="visit">Opening hours</h4>
+  <table>
+    <tr><td>Monday to Thursday</td><td>9:00 - 20:00</td></tr>
+    <tr><td>Friday</td><td>9:00 - 17:00</td></tr>
+    <tr><td>Saturday</td><td>10:00 - 16:00</td></tr>
+    <tr><td>Sunday</td><td>Closed</td></tr>
+  </table>
+  <p>12 Quay Street, Harbourside. Phone 01632 960 418.</p>
+
+  <p><input id="search" type="text" placeholder="Search the catalogue"> <span class="btn" id="go">Search</span></p>
+  <p><input type="email" placeholder="Email for our newsletter"> <span class="btn" onclick="alert('Thanks for signing up!')">Sign up</span></p>
+  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='40'><rect width='120' height='40' fill='%23e8e8e8'/></svg>" alt="IMG_2044.jpg">
+</div>
+<div id="chat" tabindex="0">Ask a librarian: type your question and press Enter.<br><input id="q" type="text"></div>
+<script>
+var i = 0, s = document.querySelectorAll('.slide');
+setInterval(function () { s[i].classList.remove('on'); i = (i + 1) % s.length; s[i].classList.add('on'); }, 3000);
+document.getElementById('go').onclick = function () {
+  var f = document.getElementById('search');
+  if (!f.value.trim()) f.classList.add('err'); else { f.classList.remove('err'); alert('Searching for ' + f.value); }
+};
+document.getElementById('q').addEventListener('keydown', function (e) {
+  if (e.key === 'Tab') { e.preventDefault(); this.focus(); }
+  if (e.key === 'Enter') { alert('A librarian will reply by email.'); }
+});
+</script>
+</body>
+</html>
