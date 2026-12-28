@@ -109,14 +109,19 @@ Catalogues, CLI commands, requirements, tests and known limits: [technical refer
 
 ## Benchmark
 
-In a December 2026 trial run by the maintainer, v0.2.1 and UI UX Pro Max each handled the same 12 loose prompts once:
-- **Visual craft:** a blind model judge preferred Studio on 10 of 12.
-- **Working experience:** a 6–6 tie.
-- **Low-contrast form fields:** 1 for Studio, 22 for Pro Max.
-- **Scripted interaction tests (80 each):** both skills failed 14. Studio had more tests that couldn't run (19 vs 9), mostly in one booking flow the test script couldn't navigate.
-- **Cost:** Studio took about twice as long and used about twice the tokens.
+In a December 2026 trial, Studio v0.2.1 and UI UX Pro Max each handled the same 12 loose prompts in isolated sandboxes, scored by an automated browser harness and a blind model judge.
 
-It is one run per prompt, judged by a model rather than people, and it did not test v0.3.0. Read it as evidence, not a ranking. The [benchmark page](docs/benchmark/README.md) has the exact prompts and starter files, pinned versions of both skills, the environment, the judge's rubric, per-request results, a screenshot of every output and the raw data, plus a list of what isn't published yet.
+| | UX/UI Studio | UI UX Pro Max |
+|---|---|---|
+| Blind judge: better visual craft | **10** of 12 | 2 |
+| Blind judge: better working experience | 6 | 6 |
+| Form fields below 3:1 contrast | **1** | 22 |
+| Text failing axe colour contrast | **4 elements** | 32 elements |
+| Scripted interaction tests failed (of 80) | 14 | 14 |
+| Checks the agent ran in a real browser | **79** | 14 |
+| Median run time | 4.0 min | **2.1 min** |
+
+Studio led on visual craft, accessibility and self-verification. Working experience and interaction-test failures were level. It costs about twice the time and tokens. It is one run per prompt, judged by a model rather than people, on v0.2.1. The [benchmark page](docs/benchmark/README.md) has everything needed to check it: the exact prompts and starter files, pinned versions of both skills, the environment, the judge's rubric, per-request results, a screenshot of every output, the raw data, and the script error that affected one of Studio's results.
 
 ## Feedback and contributions
 

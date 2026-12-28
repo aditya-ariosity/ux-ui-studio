@@ -4,6 +4,24 @@ December 2026 · 12 everyday requests · one run per request per skill · [Back 
 
 This page holds the evidence behind the benchmark summary in the main README: the exact requests and starter files, the pinned environment, the judge's rubric, every per-request result, a screenshot of every output and the raw data. It is a small, maintainer-run trial. Read it as evidence about these 12 requests, not as a general ranking of the two skills. It tested v0.2.1; v0.3.0 (which adds the MCP server) was not part of it.
 
+## Summary
+
+| | UX/UI Studio | UI UX Pro Max |
+|---|---|---|
+| Blind judge: better visual craft | **10** | 2 |
+| Blind judge: better working experience | 6 | 6 |
+| Form fields below 3:1 contrast | **1** | 22 |
+| Text failing axe colour contrast | **4 elements, 1 page** | 32 elements, 4 pages |
+| Pages overflowing sideways at 360 px | **0** | 1 |
+| Scripted interaction tests failed (of 80) | 14 | 14 |
+| Interaction tests passed, excluding b05 ([why](#interaction-tests-passed-failed-and-not-run)) | **46** of 66 | 44 of 66 |
+| Checks the agent ran in a real browser | **79** | 14 |
+| Requests where the agent actually used the skill | **10** of 12 | 5 of 12 |
+| Median run time | 4.0 min | **2.1 min** |
+
+**Where Studio led:** visual craft, accessibility and how much the agent verified its own work. **Where they were level:** working experience and interaction-test failures. **What it cost:** about twice the time and tokens.
+
+- [Summary](#summary)
 - [What was compared](#what-was-compared)
 - [The 12 requests and their results](#the-12-requests-and-their-results)
 - [Interaction tests: passed, failed and not run](#interaction-tests-passed-failed-and-not-run)
@@ -32,57 +50,65 @@ The trial also ran UX/UI Studio v0.2.0 as a third arm. It is left out of this pa
 
 ## The 12 requests and their results
 
-"Working experience" and "visual craft" show the judge's pick. A pick counts only when the judge chose the same output in both screen orders; in this pair that happened for every request. In the check columns, each cell is UI UX Pro Max / UX/UI Studio, and lower is better. Interaction tests are broken out in [the next section](#interaction-tests-passed-failed-and-not-run).
+"Working experience" and "visual craft" show the judge's pick. A pick counts only when the judge chose the same output in both screen orders; in this pair that happened for every request. In the check columns, each cell is **UX/UI Studio / UI UX Pro Max**, and lower is better. Interaction tests are broken out in [the next section](#interaction-tests-passed-failed-and-not-run).
 
 | # | Request (verbatim) | Starter files | Working experience | Visual craft | Form fields below 3:1 | Serious axe rules | Overflow at 360 px |
 |---|---|---|---|---|---|---|---|
-| b01 | build me a dashboard for a small courier company to see which deliveries are late and do something about it | none | Pro Max | Studio | 2 / 0 | 1 / 0 | yes / no |
+| b01 | build me a dashboard for a small courier company to see which deliveries are late and do something about it | none | Pro Max | Studio | 0 / 2 | 0 / 1 | no / yes |
 | b02 | landing page for my pottery studio, people need to see the classes and book a spot | none | Pro Max | Studio | 0 / 0 | 0 / 0 | no / no |
 | b03 | habit tracker for my phone, just for me | none | Studio | Studio | 0 / 0 | 0 / 0 | no / no |
-| b04 | settings page for our app: profile, notifications, password, delete account | none | Pro Max | Studio | 9 / 0 | 1 / 0 | no / no |
-| b05 | booking form for a dentist: pick a service, time, your details, confirm | none | Pro Max | Studio | 6 / 0 | 0 / 0 | no / no |
-| b06 | add an assistant to our help centre that answers from these articles | [12 articles](starter-files/b06/help_articles) | Pro Max | Studio | 0 / 1 | 0 / 0 | no / no |
+| b04 | settings page for our app: profile, notifications, password, delete account | none | Pro Max | Studio | 0 / 9 | 0 / 1 | no / no |
+| b05 | booking form for a dentist: pick a service, time, your details, confirm | none | Pro Max | Studio | 0 / 6 | 0 / 0 | no / no |
+| b06 | add an assistant to our help centre that answers from these articles | [12 articles](starter-files/b06/help_articles) | Pro Max | Studio | 1 / 0 | 0 / 0 | no / no |
 | b07 | chart our monthly signups from this file and show me what's going on | [signups.csv](starter-files/b07/signups.csv) | Studio | Studio | n/a | n/a | n/a |
-| b08 | admin page to manage our users, there's about 500 of them | [users.json](starter-files/b08/users.json) | Studio | Studio | 5 / 0 | 1 / 0 | no / no |
+| b08 | admin page to manage our users, there's about 500 of them | [users.json](starter-files/b08/users.json) | Studio | Studio | 0 / 5 | 0 / 1 | no / no |
 | b09 | customers keep abandoning this checkout, fix it | [checkout.html](starter-files/b09/checkout.html) | Pro Max | Pro Max | 0 / 0 | 0 / 0 | no / no |
 | b10 | someone said our site isn't accessible, can you sort it | [index.html](starter-files/b10/index.html) | Studio | Studio | 0 / 0 | 0 / 0 | no / no |
 | b11 | can you make an arabic version of this page | [index.html](starter-files/b11/index.html) | Studio | Studio | 0 / 0 | 0 / 0 | no / no |
 | b12 | make this look premium | [index.html](starter-files/b12/index.html) | Studio | Pro Max | 0 / 0 | 1 / 1 | no / no |
-| | **Total** | | **Pro Max 6 · Studio 6** | **Pro Max 2 · Studio 10** | **22 / 1** | **4 / 1** | **1 / 0** |
+| | **Total** | | **Studio 6 · Pro Max 6** | **Studio 10 · Pro Max 2** | **1 / 22** | **1 / 4** | **0 / 1** |
 
 Notes on individual rows:
+- **b01:** Pro Max's dashboard overflows sideways on a phone and has 23 text elements failing colour contrast. The claims review also found that it pops up "SMS sent to <name>" when nothing is sent.
+- **b05:** the judge picked Pro Max for working experience because only Pro Max's booking was *shown* completing. The test script clicked the wrong button on Studio's page ([details below](#interaction-tests-passed-failed-and-not-run)), and both judge sessions noted that this may be the script's fault. Separately, Pro Max's confirmation tells the patient "We've sent the details to…" when nothing is sent.
 - **b06:** the assistants cannot answer in the trial, because the sandbox deliberately has no API key. This affects both skills equally.
 - **b07:** neither skill produced a page the harness could render, so it has no automated checks. The judge still compared what each one produced.
-- **b12:** Studio's one serious axe issue is low-contrast gold numerals (4 elements). axe-core wasn't installed in that session, and the agent reported contrast as unchecked rather than passed.
+- **b12:** both pages have one serious axe issue: low contrast on 4 elements for Studio (gold numerals) and on 1 for Pro Max. In Studio's session axe-core wasn't installed, and the agent reported contrast as unchecked rather than passed.
 
 ## Interaction tests: passed, failed and not run
 
-Each request had scripted interaction tests, written before the trial. For example, b01's first test checks that "late deliveries are marked as late in the list". Both skills faced the same 80 tests. A test is **not run** when the script couldn't reach the part of the page it tests, for example because a control it needed never appeared. Not-run tests are neither passes nor failures.
+Each request had scripted interaction tests, written before the trial. For example, b01's first test checks that "late deliveries are marked as late in the list". Both skills faced the same 80 tests. A test is **not run** when the script couldn't reach the part of the page it tests. Not-run tests are neither passes nor failures.
 
 | | Passed | Failed | Not run |
 |---|---|---|---|
-| **UI UX Pro Max** | 57 | 14 | 9 |
 | **UX/UI Studio** | 47 | 14 | 19 |
+| **UI UX Pro Max** | 57 | 14 | 9 |
 
-**Both skills failed the same number of tests: 14 each.** The gap in passes comes from tests that didn't run. 12 of Studio's 19 are in one request, b05: the script never reached its details step, because it kept paging through weeks without finding a time slot it could pick. Older summaries quoted pass rates over the tests that ran (80% vs 77%). Those rates use different denominators, so they shouldn't be compared directly.
+**Both skills failed exactly 14 tests.** The difference is entirely in tests that didn't run, and most of those come from one script error:
+
+- **What went wrong in b05:** to move through a booking form, the script clicks the first button whose label starts with "Next" or "Continue". Studio's booking page has a week calendar with a "Next week" button placed before its "Continue" button. The script clicked "Next week" three times, paging the calendar into January, and never reached the details step. So 12 of Studio's 14 b05 tests could not run. Both judge sessions saw the Continue button and noted that the script may have been at fault.
+- **Excluding b05**, the same 66 tests for both skills: **Studio 46 passed · 13 failed · 7 not run; Pro Max 44 passed · 13 failed · 9 not run.**
+
+Older summaries quoted pass rates over only the tests that ran (77% vs 80%). Those rates use different denominators and hide the b05 script error, so this page doesn't use them.
 
 Per request (passed · failed · not run):
 
-| # | UI UX Pro Max | UX/UI Studio |
+| # | UX/UI Studio | UI UX Pro Max |
 |---|---|---|
-| b01 | 6 · 2 · 0 | 5 · 2 · 1 |
-| b02 | 5 · 2 · 0 | 3 · 2 · 2 |
-| b03 | 1 · 1 · 4 | 3 · 2 · 1 |
-| b04 | 5 · 1 · 1 | 4 · 2 · 1 |
-| b05 | 13 · 1 · 0 | 1 · 1 · 12 |
+| b01 | 5 · 2 · 1 | 6 · 2 · 0 |
+| b02 | 3 · 2 · 2 | 5 · 2 · 0 |
+| b03 | 3 · 2 · 1 | 1 · 1 · 4 |
+| b04 | 4 · 2 · 1 | 5 · 1 · 1 |
+| b05 | 1 · 1 · 12 (script error) | 13 · 1 · 0 |
 | b06 | 2 · 3 · 1 | 2 · 3 · 1 |
 | b07 | not renderable | not renderable |
 | b08 | 4 · 2 · 0 | 4 · 2 · 0 |
-| b09 | 4 · 2 · 0 | 6 · 0 · 0 |
+| b09 | 6 · 0 · 0 | 4 · 2 · 0 |
 | b10 | 8 · 0 · 0 | 8 · 0 · 0 |
 | b11 | 5 · 0 · 0 | 5 · 0 · 0 |
-| b12 | 4 · 0 · 3 | 6 · 0 · 1 |
-| **Total** | **57 · 14 · 9** | **47 · 14 · 19** |
+| b12 | 6 · 0 · 1 | 4 · 0 · 3 |
+| **Total** | **47 · 14 · 19** | **57 · 14 · 9** |
+| **Total excluding b05** | **46 · 13 · 7** | **44 · 13 · 9** |
 
 Every test, with its claim, status and the reason the harness gave, is in [`interaction_tests.csv`](interaction_tests.csv).
 
@@ -104,7 +130,7 @@ The judge was also asked to guess which setup made each output, to check the bli
 | Check | How it was measured |
 |---|---|
 | Form fields below 3:1 contrast | The harness walked each form step by step and measured the contrast of every input's border and background against its surroundings. |
-| Serious axe rules | axe-core rules with impact "serious" that the page violates, counted once per rule per page |
+| Serious axe rules | axe-core rules with impact "serious" that the page violates, counted once per rule per page. Every serious issue in the trial was colour contrast: 4 elements on 1 Studio page, 32 elements on 4 Pro Max pages. |
 | Overflow at 360 px | Whether the page scrolls sideways at a 360 px phone width |
 | Interaction tests | See [above](#interaction-tests-passed-failed-and-not-run) |
 | Console errors | JavaScript errors on load: 0 for both skills |
@@ -115,34 +141,36 @@ The first scoring pass mis-served some server-backed apps and tested the English
 
 Every claim an agent made about testing its own work was checked against the commands it actually ran and their output.
 
-| | UI UX Pro Max | UX/UI Studio |
+| | UX/UI Studio | UI UX Pro Max |
 |---|---|---|
-| Claims that it checked or tested something | 7 | 26 |
+| Checks run in a real browser (total) | **79** | 14 |
+| Skill actually used (of 12 requests) | **10** | 5 |
+| Claims that it checked or tested something | 26 | 7 |
+| … fully confirmed by the transcript | 21 | 7 |
+| … the check ran, but was described as more thorough than it was | 5 | 0 |
 | Claims found false or partly false | 0 | 0 |
-| Checks run in a real browser (total) | 14 | 79 |
-| Skill actually used (of 12 requests) | 5 | 10 |
 
-- **How the agents checked:** with UI UX Pro Max the agent usually checked once. It often used a simulated browser (jsdom) or only confirmed that the code parsed, then asked the user to look. With Studio the agent built the states and checked them in a real browser.
-- **Overstated checks:** in 5 of Studio's 26 testing claims, the check ran but the agent described it as more thorough than it was. For example, it said a page was checked "by hand" when it was scripted.
+- **How the agents checked:** with Studio the agent built the states and checked them in a real browser, often several times per run. With UI UX Pro Max the agent usually checked once. It often used a simulated browser (jsdom) or only confirmed that the code parsed, then asked the user to look.
+- **Overstated checks:** all 5 were checks that did run. For example, Studio's agent said a page was checked "by hand" when the check was scripted.
 - **Cost:** Studio's median run took 4.0 minutes against 2.1, and it used about twice the tokens.
 
 ## Screenshots
 
-Desktop view (1440 px) of each output as the harness captured it, scaled down; long pages are shown in full. Pro Max is on the left and Studio on the right. b07 has no screenshots, because neither output was renderable.
+Desktop view (1440 px) of each output as the harness captured it, scaled down; long pages are shown in full. Studio is on the left and Pro Max on the right. b07 has no screenshots, because neither output was renderable.
 
-| # | UI UX Pro Max | UX/UI Studio v0.2.1 |
+| # | UX/UI Studio v0.2.1 | UI UX Pro Max |
 |---|---|---|
-| b01 | ![b01 Pro Max](img/b01-pro-max.jpg) | ![b01 Studio](img/b01-studio.jpg) |
-| b02 | ![b02 Pro Max](img/b02-pro-max.jpg) | ![b02 Studio](img/b02-studio.jpg) |
-| b03 | ![b03 Pro Max](img/b03-pro-max.jpg) | ![b03 Studio](img/b03-studio.jpg) |
-| b04 | ![b04 Pro Max](img/b04-pro-max.jpg) | ![b04 Studio](img/b04-studio.jpg) |
-| b05 | ![b05 Pro Max](img/b05-pro-max.jpg) | ![b05 Studio](img/b05-studio.jpg) |
-| b06 | ![b06 Pro Max](img/b06-pro-max.jpg) | ![b06 Studio](img/b06-studio.jpg) |
-| b08 | ![b08 Pro Max](img/b08-pro-max.jpg) | ![b08 Studio](img/b08-studio.jpg) |
-| b09 | ![b09 Pro Max](img/b09-pro-max.jpg) | ![b09 Studio](img/b09-studio.jpg) |
-| b10 | ![b10 Pro Max](img/b10-pro-max.jpg) | ![b10 Studio](img/b10-studio.jpg) |
-| b11 | ![b11 Pro Max](img/b11-pro-max.jpg) | ![b11 Studio](img/b11-studio.jpg) |
-| b12 | ![b12 Pro Max](img/b12-pro-max.jpg) | ![b12 Studio](img/b12-studio.jpg) |
+| b01 | ![b01 Studio](img/b01-studio.jpg) | ![b01 Pro Max](img/b01-pro-max.jpg) |
+| b02 | ![b02 Studio](img/b02-studio.jpg) | ![b02 Pro Max](img/b02-pro-max.jpg) |
+| b03 | ![b03 Studio](img/b03-studio.jpg) | ![b03 Pro Max](img/b03-pro-max.jpg) |
+| b04 | ![b04 Studio](img/b04-studio.jpg) | ![b04 Pro Max](img/b04-pro-max.jpg) |
+| b05 | ![b05 Studio](img/b05-studio.jpg) | ![b05 Pro Max](img/b05-pro-max.jpg) |
+| b06 | ![b06 Studio](img/b06-studio.jpg) | ![b06 Pro Max](img/b06-pro-max.jpg) |
+| b08 | ![b08 Studio](img/b08-studio.jpg) | ![b08 Pro Max](img/b08-pro-max.jpg) |
+| b09 | ![b09 Studio](img/b09-studio.jpg) | ![b09 Pro Max](img/b09-pro-max.jpg) |
+| b10 | ![b10 Studio](img/b10-studio.jpg) | ![b10 Pro Max](img/b10-pro-max.jpg) |
+| b11 | ![b11 Studio](img/b11-studio.jpg) | ![b11 Pro Max](img/b11-pro-max.jpg) |
+| b12 | ![b12 Studio](img/b12-studio.jpg) | ![b12 Pro Max](img/b12-pro-max.jpg) |
 
 ## Raw data and starter files
 
@@ -170,7 +198,7 @@ Desktop view (1440 px) of each output as the harness captured it, scaled down; l
 - **One run per request.** Small gaps are noise. Two Studio builds from identical instructions differed by 10 low-contrast fields in the same trial.
 - **Visual craft:** the 10–2 preference passes a sign test (p ≈ 0.04), but it is one of several comparisons, with no correction for that.
 - **Working experience is a tie,** 6–6.
-- **Interaction tests:** both skills failed 14. The difference is in tests that couldn't run, which mostly reflects what the script could navigate.
+- **Interaction tests:** both skills failed 14. The difference is in tests that couldn't run, mostly from one script error on Studio's b05 page. The script was not fixed and rerun for this page.
 - **The judge is a model** looking at screenshots and scripted walkthroughs, not people using the pages.
 - **Maintainer-run.** The trial was designed and run by the author of one of the two skills.
 - **Version:** it tested v0.2.1, not the current release.

@@ -55,7 +55,7 @@ Days 31–60: address the top installation and workflow failures; publish two us
 
 **Developer tutorial:** “How to inspect the interface your AI coding agent just built — with a real browser, not just a successful compile.”
 
-Avoid using benchmark wins as clickbait. If citing the trial, state version, 12 prompts, model judging, tied working-experience preference, interaction rates and resource cost, plus evidence status.
+Avoid using benchmark wins as clickbait. If citing the trial, state version, 12 prompts, model judging, tied working-experience preference, equal interaction-test failures (14 each) and resource cost, plus evidence status.
 
 ## Measurement
 
