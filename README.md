@@ -1,14 +1,41 @@
 # UX/UI Studio
 
-**An agent skill that turns rough requests into a working, inspected interface.**
+**An AI agent skill that takes interfaces from rough prompts to working, browser-tested experiences.**
 
-UX/UI Studio is a skill for Claude Code, Claude apps, Chatgpt, Codex and other agents that read `SKILL.md`, and an [MCP server](mcp/README.md) for every other MCP client. Give it an idea, a screenshot, a URL, a brief or an existing codebase. It works out the journey, settles a visual system, builds the screens and states, and then checks the result in a real browser before it calls the work done.
+[![PyPI](https://img.shields.io/pypi/v/ux-ui-studio-mcp?label=PyPI)](https://pypi.org/project/ux-ui-studio-mcp/) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.aditya--ariosity%2Fux--ui--studio-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.aditya-ariosity/ux-ui-studio) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+![Four interfaces UX/UI Studio built from one plain prompt each: a pottery studio landing page, a dentist booking form, a 500-user admin page and a premium bookbinding site](docs/images/real-outputs.png)
+
+<sub>Unedited outputs from the [12-request benchmark](docs/benchmark/README.md). Each came from a single loose prompt, with no design brief and no follow-ups.</sub>
+
+## Try it in a minute
+
+**Any MCP client** (Cursor, VS Code, Claude Desktop, Windsurf…):
+
+```bash
+uvx ux-ui-studio-mcp
+```
+
+**Claude Code** (as a skill):
+
+```bash
+git clone https://github.com/aditya-ariosity/ux-ui-studio.git
+cp -r ux-ui-studio/ux-ui-studio ~/.claude/skills/
+```
+
+Then ask for something the way you normally would: *"build me a dashboard for a small courier company to see which deliveries are late and do something about it."* The agent plans the journey, builds every screen and state, then renders the result in a real browser and fixes what it finds before calling it done. Other hosts and per-client config are covered in [Install](#install).
+
+**What the benchmark showed.** On 12 everyday requests against UI UX Pro Max, a blind judge preferred Studio's visual craft on 10 and rated working experience a 6–6 tie. Studio's outputs had 1 low-contrast form field against 22. Its runs also took about twice as long. It is one run per request, so read it as evidence, not a ranking: [prompts, criteria, screenshots and raw data](docs/benchmark/README.md).
+
+---
+
+## What it is
+
+UX/UI Studio is a skill for Claude Code, Claude apps, ChatGPT, Codex and other agents that read `SKILL.md`, and an [MCP server](mcp/README.md) for every other MCP client. Give it an idea, a screenshot, a URL, a brief or an existing codebase. It works out the journey, settles a visual system, builds the screens and states, and then checks the result in a real browser before it calls the work done.
 
 It covers dashboards, AI products, expert tools, public and content sites, commerce and transaction flows, mobile apps, marketing pages, portfolios, brand assets, presentations and repairs to existing interfaces. It has no companion design skill to install.
 
 > Version **0.3.0** · [Changelog](ux-ui-studio/CHANGELOG.md) · MIT licence (bundled third-party data keeps its own licence; see [Licences](#licences))
-
----
 
 ## Why it exists
 
@@ -37,6 +64,8 @@ Agents often stop at an intermediate step and call it done: a design brief, a to
 7. **Inspect and correct.** Render it, measure it, fix what fails, then re-inspect.
 8. **Deliver.** Report what was built, what was checked, and what wasn't.
 
+![The inspector measuring a page at 360, 768 and 1440 px, flagging two low-contrast labels, and re-running clean after the agent's fix](docs/images/inspection.png)
+
 ## What's inside
 
 ```
@@ -55,7 +84,7 @@ ux-ui-studio/
 │   ├── studio.py         # planner, catalogue search, chart specs (Python stdlib only)
 │   ├── prototype.py      # token-driven scaffold
 │   ├── inspect.mjs       # rendered inspection with Playwright: layout, fonts, contrast (+ axe-core when available)
-│   └── tests/            # 33 tests
+│   └── tests/            # 34 tests
 └── assets/
     ├── catalog/          # searchable design catalogues (data + search modules)
     ├── fonts-web/        # Latin WOFF2 subsets of bundled OFL families
@@ -179,6 +208,8 @@ python3 -m unittest discover -s ux-ui-studio/scripts/tests
 There are 34 tests, including negative controls for the inspector and a licence-compliance check. The inspector tests are skipped when no Playwright browser is available.
 
 ## Trial results: UX/UI Studio v0.2.1 vs UI UX Pro Max
+
+The full evidence (every prompt, the judge's rubric, per-request results, screenshots of every output and the raw data) is on the [benchmark page](docs/benchmark/README.md).
 
 In December 2026 we ran both skills on the same 12 everyday requests and compared the results. The requests were deliberately loose, like a real user would type them:
 
