@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palm Grove Family Clinic</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; color: #223; line-height: 1.5; }
+header { background: #0f6b5c; color: #fff; padding: 16px 24px; }
+header p { margin: 4px 0 0; }
+main { max-width: 860px; margin: 0 auto; padding: 20px 24px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #dde; }
+td.price { text-align: right; white-space: nowrap; }
+label { display: block; margin-top: 10px; font-weight: bold; }
+input, textarea { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #889; }
+button { margin-top: 12px; background: #0f6b5c; color: #fff; border: 0; padding: 10px 18px; font-size: 15px; }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Palm Grove Family Clinic</h1>
+  <p>General practice, paediatrics and vaccinations for the whole family.</p>
+</header>
+<main>
+  <div class="grid">
+    <section>
+      <h2>Opening hours</h2>
+      <table>
+        <tr><th scope="row">Saturday to Wednesday</th><td>8:00 - 20:00</td></tr>
+        <tr><th scope="row">Thursday</th><td>8:00 - 14:00</td></tr>
+        <tr><th scope="row">Friday</th><td>Closed</td></tr>
+      </table>
+      <p>Walk-ins are welcome until one hour before closing. Appointments are recommended.</p>
+    </section>
+    <section>
+      <h2>Prices</h2>
+      <table>
+        <tr><th scope="col">Service</th><th scope="col">Price (QAR)</th></tr>
+        <tr><td>General consultation</td><td class="price">250</td></tr>
+        <tr><td>Paediatric consultation</td><td class="price">300</td></tr>
+        <tr><td>Follow-up visit (within 14 days)</td><td class="price">120</td></tr>
+        <tr><td>Flu vaccination</td><td class="price">90</td></tr>
+        <tr><td>Blood test (basic panel)</td><td class="price">180</td></tr>
+      </table>
+      <p>Most insurance cards are accepted. Please bring your card and ID to every visit.</p>
+    </section>
+  </div>
+
+  <h2>Find us</h2>
+  <p>Building 27, Street 340, Al Waab, Doha<br>Phone: +974 4012 3456<br>Email: <a href="mailto:hello@palmgrove-clinic.example">hello@palmgrove-clinic.example</a></p>
+
+  <h2>Request an appointment</h2>
+  <p>Send us your details and we will call you back to confirm a time.</p>
+  <form action="mailto:appointments@palmgrove-clinic.example" method="post" enctype="text/plain">
+    <label for="name">Full name</label><input id="name" name="name" required>
+    <label for="tel">Phone number</label><input id="tel" name="phone" type="tel" required>
+    <label for="date">Preferred date</label><input id="date" name="date" type="date">
+    <label for="msg">Reason for visit</label><textarea id="msg" name="message" rows="3"></textarea>
+    <button type="submit">Send request</button>
+  </form>
+</main>
+</body>
+</html>

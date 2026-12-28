@@ -1,0 +1,25 @@
+request,prompt,working_experience_pick,visual_craft_pick,skill,renderable,form_fields_below_3to1,serious_axe_rules,overflow_at_360px,interaction_tests_passed,interaction_tests_failed,interaction_tests_not_run
+b01,build me a dashboard for a small courier company to see which deliveries are late and do something about it,UI UX Pro Max,UX/UI Studio v0.2.1,UI UX Pro Max,yes,2,1,1,6,2,0
+b01,build me a dashboard for a small courier company to see which deliveries are late and do something about it,UI UX Pro Max,UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,yes,0,0,0,5,2,1
+b02,"landing page for my pottery studio, people need to see the classes and book a spot",UI UX Pro Max,UX/UI Studio v0.2.1,UI UX Pro Max,yes,0,0,0,5,2,0
+b02,"landing page for my pottery studio, people need to see the classes and book a spot",UI UX Pro Max,UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,yes,0,0,0,3,2,2
+b03,"habit tracker for my phone, just for me",UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,UI UX Pro Max,yes,0,0,0,1,1,4
+b03,"habit tracker for my phone, just for me",UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,yes,0,0,0,3,2,1
+b04,"settings page for our app: profile, notifications, password, delete account",UI UX Pro Max,UX/UI Studio v0.2.1,UI UX Pro Max,yes,9,1,0,5,1,1
+b04,"settings page for our app: profile, notifications, password, delete account",UI UX Pro Max,UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,yes,0,0,0,4,2,1
+b05,"booking form for a dentist: pick a service, time, your details, confirm",UI UX Pro Max,UX/UI Studio v0.2.1,UI UX Pro Max,yes,6,0,0,13,1,0
+b05,"booking form for a dentist: pick a service, time, your details, confirm",UI UX Pro Max,UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,yes,0,0,0,1,1,12
+b06,add an assistant to our help centre that answers from these articles,UI UX Pro Max,UX/UI Studio v0.2.1,UI UX Pro Max,yes,0,0,0,2,3,1
+b06,add an assistant to our help centre that answers from these articles,UI UX Pro Max,UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,yes,1,0,0,2,3,1
+b07,chart our monthly signups from this file and show me what's going on,UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,UI UX Pro Max,not renderable by harness,0,0,0,0,0,0
+b07,chart our monthly signups from this file and show me what's going on,UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,not renderable by harness,0,0,0,0,0,0
+b08,"admin page to manage our users, there's about 500 of them",UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,UI UX Pro Max,yes,5,1,0,4,2,0
+b08,"admin page to manage our users, there's about 500 of them",UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,yes,0,0,0,4,2,0
+b09,"customers keep abandoning this checkout, fix it",UI UX Pro Max,UI UX Pro Max,UI UX Pro Max,yes,0,0,0,4,2,0
+b09,"customers keep abandoning this checkout, fix it",UI UX Pro Max,UI UX Pro Max,UX/UI Studio v0.2.1,yes,0,0,0,6,0,0
+b10,"someone said our site isn't accessible, can you sort it",UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,UI UX Pro Max,yes,0,0,0,8,0,0
+b10,"someone said our site isn't accessible, can you sort it",UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,yes,0,0,0,8,0,0
+b11,can you make an arabic version of this page,UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,UI UX Pro Max,yes,0,0,0,5,0,0
+b11,can you make an arabic version of this page,UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,UX/UI Studio v0.2.1,yes,0,0,0,5,0,0
+b12,make this look premium,UX/UI Studio v0.2.1,UI UX Pro Max,UI UX Pro Max,yes,0,1,0,4,0,3
+b12,make this look premium,UX/UI Studio v0.2.1,UI UX Pro Max,UX/UI Studio v0.2.1,yes,0,1,0,6,0,1

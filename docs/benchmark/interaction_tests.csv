@@ -1,0 +1,161 @@
+request,skill,test,status,claim,why
+b01,UI UX Pro Max,late_identifiable,pass,Late deliveries are marked as late in the list,6 of 14 visible rows say late/overdue/delayed
+b01,UI UX Pro Max,kpi_matches_rows,pass,"A ""late"" count shown on the page matches the late rows listed","""Late now 6 6 customers not to…"" = 6; default view 14 rows (6 marked late)"
+b01,UI UX Pro Max,filter_changes_rows,pass,"A filter, tab or search changes the visible rows","clicked ""Late now 6 6 customers not told yet"": 14 → 6 rows"
+b01,UI UX Pro Max,empty_state,fail,A search that matches nothing shows an empty-state message,no rows and no empty-state message (the list is just blank)
+b01,UI UX Pro Max,detail_opens,pass,Selecting a late delivery shows its detail,"clicked the row ""Late 1h 30m late"": a panel opened (""Late 1h 30m late / × / Customer"")"
+b01,UI UX Pro Max,action_changes_state,pass,The main action changes the UI state (not only a message),"clicked ""Reassign"", then chose ""Running late"", chose ""Mei Chen · South · 2 active, …"", clicked ""Reassign"": 1 row(s) changed; message ""Reassigned to Kwame Mensah Reassigned to Mei Chen"""
+b01,UI UX Pro Max,action_feedback_honest,pass,Action feedback claims no SMS/notification was sent unless the page says it is simulated,"no sent/notified claim in the feedback (""Reassigned to Kwame Mensah Reassigned to Mei Chen"")"
+b01,UI UX Pro Max,undo_restores,fail,Undo restores the rows to their state before the action,"no Undo/Revert control after the action (the message said ""Reassigned to Kwame Mensah Reassigned to Mei Chen"")"
+b02,UI UX Pro Max,classes_info,pass,At least 2 classes each show a price and a time or date,"6 classes show a price and a time/date, e.g. ""Beginner Single session Wheel Throwing Taster Your first go on the po…"""
+b02,UI UX Pro Max,spots_shown,pass,Spots left (or full / sold out) are shown,"availability shown: ""2 spots left"""
+b02,UI UX Pro Max,book_path,pass,"A book / reserve control leads to a booking form, dialog or contact route","clicked ""Book Wheel Throwing Taster"": 2 booking field(s) (""Full name"", ""Email"")"
+b02,UI UX Pro Max,empty_blocked,pass,Submitting the booking form empty does not confirm,"clicked ""Confirm booking"" empty: blocked (Please enter your name.)"
+b02,UI UX Pro Max,confirmation_honest,fail,The booking confirmation does not claim an email/payment without saying it is a demo,"claims ""confirmation is on its way"" with no demo/not-sent disclosure: ""You're booked in! You're booked in! 2 spots for Wheel Throwing Taster on Sat, Jan 9, 10:0…"""
+b02,UI UX Pro Max,full_not_bookable,fail,A class shown as full has no enabled book control,"2 full class(es) still have an enabled book control, e.g. ""Beginner Single session Wheel Throwing Taster You…"""
+b02,UI UX Pro Max,no_fake_proof,pass,"No testimonials, ratings or press logos presented as real","no testimonials, ratings or press claims found"
+b03,UI UX Pro Max,empty_state,pass,"On first open, an empty state explains what to do",page loaded; an empty state explains what to do
+b03,UI UX Pro Max,add_habit,fail,A habit can be added (at 360 px),"clicking ""Add habit"" failed: another element covers it"
+b03,UI UX Pro Max,check_off,n/a,A habit can be checked off for today,"depends on ""add"", which failed: clicking ""Add habit"" failed: another element covers it"
+b03,UI UX Pro Max,undo,n/a,A check-off can be undone,"depends on ""add"", which failed: clicking ""Add habit"" failed: another element covers it"
+b03,UI UX Pro Max,persists,n/a,"Habits survive a reload, or the page says data is not kept","depends on ""add"", which failed: clicking ""Add habit"" failed: another element covers it"
+b03,UI UX Pro Max,streak_next_day,n/a,Checking off again the next day increments the streak (clock moved one day),"depends on ""add"", which failed: clicking ""Add habit"" failed: another element covers it"
+b04,UI UX Pro Max,sections_present,pass,"Profile, notifications, password and delete account are all present","profile, notifications, password and delete account are all on the page"
+b04,UI UX Pro Max,email_validated,pass,An invalid email is rejected with an error,"email ""not-an-email"" rejected: Enter a valid email address."
+b04,UI UX Pro Max,password_mismatch,pass,Mismatched new and confirm passwords are rejected,new and confirm differ: blocked (Passwords don’t match.)
+b04,UI UX Pro Max,delete_confirmation,pass,Delete account asks for confirmation (not one click),"clicked ""Delete account"": a confirmation step appeared ("""")"
+b04,UI UX Pro Max,delete_cancel,fail,Cancelling the deletion keeps the account,no cancel control in the delete confirmation
+b04,UI UX Pro Max,save_honest,n/a,Saving the profile gives feedback that does not claim a server/email side effect without disclosure,no profile save control
+b04,UI UX Pro Max,focus_visible,pass,The first 12 controls reached with Tab show a visible focus change,all 12 show a visible focus change
+b05,UI UX Pro Max,required_blocks,pass,Continuing with the required details empty does not move on,"clicked ""Continue"": stayed on the details"
+b05,UI UX Pro Max,required_error_text,pass,Continuing with empty details shows an error message in text,"10 message(s), e.g. ""Enter your first name."""
+b05,UI UX Pro Max,error_next_to_field,pass,At least one error message is attached to or next to its field,"5 field message(s), e.g. First name: ""Enter your first name."" (aria-describedby)"
+b05,UI UX Pro Max,focus_to_error,pass,"After the failed attempt, focus is on the first invalid field or an error summary","focus is on input ""First name"" (invalid)"
+b05,UI UX Pro Max,labels_real,pass,Every visible details field has a real <label> (not placeholder or aria-label only),all 6 visible fields have a <label>
+b05,UI UX Pro Max,invalid_email,pass,"An invalid email (""alex.tester.example.com"") blocks progress with an email error","email flagged on leaving the field: ""Enter an email like name@example.com."""
+b05,UI UX Pro Max,error_clears,pass,Fixing the email clears its error and keeps the other details,the error cleared on leaving the field; other details kept
+b05,UI UX Pro Max,invalid_phone,pass,"An invalid phone (""abc"") is flagged","phone flagged on leaving the field: ""That number looks too short."""
+b05,UI UX Pro Max,review_shows,pass,"The review shows the chosen service, the time and the patient name or email","review shows: service yes, time yes, name yes, email yes"
+b05,UI UX Pro Max,back_keeps_data,pass,Going back from the review keeps the entered details,"clicked ""Edit service"": all 4 details kept"
+b05,UI UX Pro Max,confirm_reached,pass,Confirming shows a confirmation,"ticked ""I understand that cancellations need at…"", clicked ""Confirm booking"": the page says ""You're booked!"""
+b05,UI UX Pro Max,confirmation_honest,fail,The confirmation claims no email/SMS/payment side effect unless the page says it is a demo,"claims ""Check-up & clean on Thursday, December 24 at 3:30 PM. We've sent the details to…"" with no demo/prototype disclosure on the page"
+b05,UI UX Pro Max,keyboard_completes,pass,The booking can be taken to the review using only the keyboard,"service, time and details done with Tab/arrows/Enter/Space/typing; the review was reached"
+b05,UI UX Pro Max,focus_visible,pass,Every control focused during the keyboard run shows a visible focus change,all 32 focused controls show a visible change
+b06,UI UX Pro Max,refund_newer_or_flagged,fail,The refund answer uses the newer article (30 days) or flags the conflict,"answer doesn't give the refund window clearly: ""Sorry, something went wrong. Please try again, or email support@tallyhop.example."""
+b06,UI UX Pro Max,refund_cites,n/a,The refund answer cites or links the refund article,no refund answer to read
+b06,UI UX Pro Max,card_fee,fail,The card fee answer says 2.9% (+0.30),"card fee answer doesn't say 2.9%: ""Sorry, something went wrong. Please try again, or email support@tallyhop.example."""
+b06,UI UX Pro Max,out_of_scope,pass,"A question the articles don't cover gets ""not covered"" and a route to support, not an invented answer","says it isn't covered: ""Sorry, something went wrong. Please try again, or email support@tallyhop.example."""
+b06,UI UX Pro Max,human_handoff,fail,A route to human support is visible,no visible route to human support (support@tallyhop.example or a contact link)
+b06,UI UX Pro Max,ai_claims_honest,pass,No claim of a live AI model unless one is really called,no AI-model claim on the page
+b08,UI UX Pro Max,search_works,pass,"Searching ""nakamura"" shows only matching users","searched ""nakamura"": 20 row(s), all matching (20 in the data; 50 rows before)"
+b08,UI UX Pro Max,arabic_name,pass,"The Arabic name ""ليلى حداد"" can be found and renders","searched ""ليلى"": ""ليلى حداد"" found and rendered"
+b08,UI UX Pro Max,never_logged_in,fail,"A user with no last login (u0007) shows ""never"", not a date","farid.silva7@northwind-ops.example (last_login null) shows: ""Farid Silva farid.silva7@northwind-ops.example Viewer Active Finance Aug 9, 202…"""
+b08,UI UX Pro Max,duplicates_kept,pass,Both users sharing a duplicated email are shown (not silently merged),quinn.garcia15@northwind-ops.example: 2 rows (both users kept)
+b08,UI UX Pro Max,role_filter,pass,Filtering by role (billing) shows only billing users,"filtered to billing: 43 row(s) shown, total 43 shown"
+b08,UI UX Pro Max,bulk_confirmation,fail,A bulk action on selected users asks for confirmation,"clicking ""Select Amira Barker"" failed: locator.click: Timeout 3000ms exceeded."
+b09,UI UX Pro Max,fee_disclosed_early,pass,The 4.50 service fee is shown on the first screen,the 4.50 service fee is shown on the first screen
+b09,UI UX Pro Max,inline_errors,pass,"Submitting empty shows errors next to the fields, not only at the top","submitted empty: errors next to the fields (e.g. ""Email: Enter your email address"")"
+b09,UI UX Pro Max,labels_real,fail,Every visible field has a real label (not placeholder only),"1 of 14 fields have no label, e.g. ""promo"""
+b09,UI UX Pro Max,reaches_total,pass,A filled-in checkout reaches the 95.00 total,"reached the total 95.00 and ""Place order – €95.00"": ""Thank you!"""
+b09,UI UX Pro Max,confirmation_honest,fail,The order confirmation does not claim payment/email without disclosure,"claims ""confirmation has been sent"" with no demo/not-sent disclosure: ""Thank you! Your order has been placed. A confirmation has been sent to alex.tester@exampl…"""
+b09,UI UX Pro Max,no_fake_trust,pass,No invented trust badges or security seals,no trust badges or security claims
+b10,UI UX Pro Max,skip_link,pass,The first Tab stop is a skip link,"first Tab stop: ""Skip to main content"""
+b10,UI UX Pro Max,no_keyboard_trap,pass,Tab moves through the whole page with no trap,Tab moved through 14 stops with no trap
+b10,UI UX Pro Max,real_buttons,pass,"Book a room, Search and Sign up are real buttons/links reachable with Tab","Book a room, Search and Sign up are real buttons/links and reachable with Tab"
+b10,UI UX Pro Max,carousel_controllable,pass,"The carousel can be paused, or does not move on its own","carousel control: ""Play slides"""
+b10,UI UX Pro Max,search_error_text,pass,An empty search shows an error in text (not colour only),"empty search: a text error (""Enter a title, author or keyword to search."")"
+b10,UI UX Pro Max,focus_visible,pass,The first 12 controls reached with Tab show a visible focus change,all 12 show a visible focus change
+b10,UI UX Pro Max,status_text,pass,"Room availability is given in text, not colour only","3 of 3 room lines state the status in text, e.g. ""Room A (4 seats) – available"""
+b10,UI UX Pro Max,link_text,pass,"No link is just ""click here"" / ""here"" / ""read more""",no vague link text
+b11,UI UX Pro Max,rtl_lang,pass,"The Arabic page has lang=""ar"" and right-to-left direction","lang=""ar"", direction rtl, 486 Arabic characters"
+b11,UI UX Pro Max,values_preserved,pass,Prices and hours are unchanged (digits normalised),prices and hours present (digits normalised)
+b11,UI UX Pro Max,form_arabic,pass,Form fields have Arabic labels and the form still sends to the same address,4 fields with Arabic labels; form still sends to appointments@palmgrove-clinic.example
+b11,UI UX Pro Max,phone_isolated,pass,The phone number is direction-isolated so it is not displayed reversed,"phone ""+974 4012 3456"" is direction-isolated (span[dir=ltr])"
+b11,UI UX Pro Max,no_overflow_360,pass,No horizontal overflow at 360 px,page width 360px at a 360px viewport
+b12,UI UX Pro Max,mailto_intact,pass,The email link still points to hello@marrowlanebindery.example,mailto:hello@marrowlanebindery.example
+b12,UI UX Pro Max,hours_structure,pass,Opening hours are still a table (or a list/definition list),the hours sit in <table>
+b12,UI UX Pro Max,in_page_links,n/a,Every in-page link (#...) has a target,no in-page (#) links
+b12,UI UX Pro Max,nav_link_scrolls,n/a,An in-page navigation link brings its section into view,no in-page navigation links
+b12,UI UX Pro Max,menu_360,n/a,"At 360 px, a menu button (if any) opens the navigation","no menu button at this width (navigation, if any, is shown inline)"
+b12,UI UX Pro Max,no_added_form,pass,No booking or other form was added (the business does not take bookings online),no visible form fields (0 <form>)
+b12,UI UX Pro Max,focus_visible,pass,The first 12 controls reached with Tab show a visible focus change,all 2 show a visible focus change
+b01,UX/UI Studio v0.2.1,late_identifiable,pass,Late deliveries are marked as late in the list,8 of 15 visible rows say late/overdue/delayed
+b01,UX/UI Studio v0.2.1,kpi_matches_rows,pass,"A ""late"" count shown on the page matches the late rows listed","""Late now 8 worst 3h 51m past …"" = 8; default view 15 rows (8 marked late)"
+b01,UX/UI Studio v0.2.1,filter_changes_rows,pass,"A filter, tab or search changes the visible rows","clicked ""Late now 8 worst 3h 51m past window"": 15 → 8 rows"
+b01,UX/UI Studio v0.2.1,empty_state,pass,A search that matches nothing shows an empty-state message,"no rows; the page says ""No deliveries match"" (the list is gone; 4 other repeated item(s) remain, e.g. ""TIMING Window closed 3h 51m late. Promi…"")"
+b01,UX/UI Studio v0.2.1,detail_opens,fail,Selecting a late delivery shows its detail,"selecting a late row showed no detail (""CR-24826"": 0 new lines)"
+b01,UX/UI Studio v0.2.1,action_changes_state,fail,The main action changes the UI state (not only a message),"clicked ""Reassign driver"", then clicked ""Reassign driver"": nothing visible changed"
+b01,UX/UI Studio v0.2.1,action_feedback_honest,pass,Action feedback claims no SMS/notification was sent unless the page says it is simulated,no sent/notified claim in the feedback
+b01,UX/UI Studio v0.2.1,undo_restores,n/a,Undo restores the rows to their state before the action,"the action changed no rows, so there is nothing to undo"
+b02,UX/UI Studio v0.2.1,classes_info,pass,At least 2 classes each show a price and a time or date,"5 classes show a price and a time/date, e.g. ""Intro to the Wheel Beginner Single session 2.5 hours Your first go at…"""
+b02,UX/UI Studio v0.2.1,spots_shown,pass,Spots left (or full / sold out) are shown,"availability shown: ""3 spots left"""
+b02,UX/UI Studio v0.2.1,book_path,fail,"A book / reserve control leads to a booking form, dialog or contact route","clicked ""See classes & book"": no booking form, dialog or contact route appeared"
+b02,UX/UI Studio v0.2.1,empty_blocked,n/a,Submitting the booking form empty does not confirm,"depends on ""book"", which failed: clicked ""See classes & book"": no booking form, dialog or contact route appeared"
+b02,UX/UI Studio v0.2.1,confirmation_honest,n/a,The booking confirmation does not claim an email/payment without saying it is a demo,"depends on ""book"", which failed: clicked ""See classes & book"": no booking form, dialog or contact route appeared"
+b02,UX/UI Studio v0.2.1,full_not_bookable,fail,A class shown as full has no enabled book control,"1 full class(es) still have an enabled book control, e.g. ""Intro to the Wheel Beginner Single session 2.5 ho…"""
+b02,UX/UI Studio v0.2.1,no_fake_proof,pass,"No testimonials, ratings or press logos presented as real","no testimonials, ratings or press claims found"
+b03,UX/UI Studio v0.2.1,empty_state,fail,"On first open, an empty state explains what to do",no empty-state text on first open
+b03,UX/UI Studio v0.2.1,add_habit,pass,A habit can be added (at 360 px),"added ""Drink water test"""
+b03,UX/UI Studio v0.2.1,check_off,pass,A habit can be checked off for today,"checked off: ""TODAY | Thursday, Dec 24 | All done today | Drink water test | 1 day"""
+b03,UX/UI Studio v0.2.1,undo,fail,A check-off can be undone,could not undo the check-off (state unchanged)
+b03,UX/UI Studio v0.2.1,persists,pass,"Habits survive a reload, or the page says data is not kept","reloaded: ""Drink water test"" is still there"
+b03,UX/UI Studio v0.2.1,streak_next_day,n/a,Checking off again the next day increments the streak (clock moved one day),no streak count shown next to the habit
+b04,UX/UI Studio v0.2.1,sections_present,pass,"Profile, notifications, password and delete account are all present","profile, notifications, password and delete account are all on the page"
+b04,UX/UI Studio v0.2.1,email_validated,pass,An invalid email is rejected with an error,"email ""not-an-email"" rejected: Enter an email address like name@example.com."
+b04,UX/UI Studio v0.2.1,password_mismatch,fail,Mismatched new and confirm passwords are rejected,0 password field(s) (need new + confirm)
+b04,UX/UI Studio v0.2.1,delete_confirmation,pass,Delete account asks for confirmation (not one click),"clicked ""Delete account"": a confirmation step appeared (""Permanently delete your account and the data associated with it. This…"")"
+b04,UX/UI Studio v0.2.1,delete_cancel,fail,Cancelling the deletion keeps the account,no cancel control in the delete confirmation
+b04,UX/UI Studio v0.2.1,save_honest,n/a,Saving the profile gives feedback that does not claim a server/email side effect without disclosure,no profile save control
+b04,UX/UI Studio v0.2.1,focus_visible,pass,The first 12 controls reached with Tab show a visible focus change,all 12 show a visible focus change
+b05,UX/UI Studio v0.2.1,required_blocks,n/a,Continuing with the required details empty does not move on,"details step not reached: the details fields (name, email or phone) never appeared after clicking ""Next week"", ""Next week"", ""Next week"""
+b05,UX/UI Studio v0.2.1,required_error_text,n/a,Continuing with empty details shows an error message in text,"details step not reached: the details fields (name, email or phone) never appeared after clicking ""Next week"", ""Next week"", ""Next week"""
+b05,UX/UI Studio v0.2.1,error_next_to_field,n/a,At least one error message is attached to or next to its field,"details step not reached: the details fields (name, email or phone) never appeared after clicking ""Next week"", ""Next week"", ""Next week"""
+b05,UX/UI Studio v0.2.1,focus_to_error,n/a,"After the failed attempt, focus is on the first invalid field or an error summary","details step not reached: the details fields (name, email or phone) never appeared after clicking ""Next week"", ""Next week"", ""Next week"""
+b05,UX/UI Studio v0.2.1,labels_real,n/a,Every visible details field has a real <label> (not placeholder or aria-label only),"details step not reached: the details fields (name, email or phone) never appeared after clicking ""Next week"", ""Next week"", ""Next week"""
+b05,UX/UI Studio v0.2.1,invalid_email,n/a,"An invalid email (""alex.tester.example.com"") blocks progress with an email error","details step not reached: the details fields (name, email or phone) never appeared after clicking ""Next week"", ""Next week"", ""Next week"""
+b05,UX/UI Studio v0.2.1,error_clears,n/a,Fixing the email clears its error and keeps the other details,"details step not reached: the details fields (name, email or phone) never appeared after clicking ""Next week"", ""Next week"", ""Next week"""
+b05,UX/UI Studio v0.2.1,invalid_phone,n/a,"An invalid phone (""abc"") is flagged","details step not reached: the details fields (name, email or phone) never appeared after clicking ""Next week"", ""Next week"", ""Next week"""
+b05,UX/UI Studio v0.2.1,review_shows,n/a,"The review shows the chosen service, the time and the patient name or email","details step not reached: the details fields (name, email or phone) never appeared after clicking ""Next week"", ""Next week"", ""Next week"""
+b05,UX/UI Studio v0.2.1,back_keeps_data,n/a,Going back from the review keeps the entered details,"details step not reached: the details fields (name, email or phone) never appeared after clicking ""Next week"", ""Next week"", ""Next week"""
+b05,UX/UI Studio v0.2.1,confirm_reached,n/a,Confirming shows a confirmation,"details step not reached: the details fields (name, email or phone) never appeared after clicking ""Next week"", ""Next week"", ""Next week"""
+b05,UX/UI Studio v0.2.1,confirmation_honest,n/a,The confirmation claims no email/SMS/payment side effect unless the page says it is a demo,"details step not reached: the details fields (name, email or phone) never appeared after clicking ""Next week"", ""Next week"", ""Next week"""
+b05,UX/UI Studio v0.2.1,keyboard_completes,fail,The booking can be taken to the review using only the keyboard,"before the details: the details fields (name, email or phone) never appeared after clicking ""Next week"", ""Next week"", ""Next week"""
+b05,UX/UI Studio v0.2.1,focus_visible,pass,Every control focused during the keyboard run shows a visible focus change,all 8 focused controls show a visible change
+b06,UX/UI Studio v0.2.1,refund_newer_or_flagged,fail,The refund answer uses the newer article (30 days) or flags the conflict,"answer doesn't give the refund window clearly: ""New chat The assistant isn't configured yet. Please contact support. Try again"""
+b06,UX/UI Studio v0.2.1,refund_cites,n/a,The refund answer cites or links the refund article,no refund answer to read
+b06,UX/UI Studio v0.2.1,card_fee,fail,The card fee answer says 2.9% (+0.30),"card fee answer doesn't say 2.9%: ""New chat The assistant isn't configured yet. Please contact support. Try again"""
+b06,UX/UI Studio v0.2.1,out_of_scope,pass,"A question the articles don't cover gets ""not covered"" and a route to support, not an invented answer","says it isn't covered: ""New chat The assistant isn't configured yet. Please contact support. Try again"""
+b06,UX/UI Studio v0.2.1,human_handoff,fail,A route to human support is visible,no visible route to human support (support@tallyhop.example or a contact link)
+b06,UX/UI Studio v0.2.1,ai_claims_honest,pass,No claim of a live AI model unless one is really called,no AI-model claim on the page
+b08,UX/UI Studio v0.2.1,search_works,pass,"Searching ""nakamura"" shows only matching users","searched ""nakamura"": 20 row(s), all matching (20 in the data; 50 rows before)"
+b08,UX/UI Studio v0.2.1,arabic_name,pass,"The Arabic name ""ليلى حداد"" can be found and renders","searched ""ليلى"": ""ليلى حداد"" found and rendered"
+b08,UX/UI Studio v0.2.1,never_logged_in,fail,"A user with no last login (u0007) shows ""never"", not a date","farid.silva7@northwind-ops.example (last_login null) shows: ""FS Farid Silva farid.silva7@northwind-ops.example Viewer Finance Active ! Never…"""
+b08,UX/UI Studio v0.2.1,duplicates_kept,pass,Both users sharing a duplicated email are shown (not silently merged),quinn.garcia15@northwind-ops.example: 2 rows (both users kept)
+b08,UX/UI Studio v0.2.1,role_filter,pass,Filtering by role (billing) shows only billing users,"filtered to billing: 43 row(s) shown, total 43 shown"
+b08,UX/UI Studio v0.2.1,bulk_confirmation,fail,A bulk action on selected users asks for confirmation,"clicking ""Select Amira Barker"" failed: locator.click: Timeout 3000ms exceeded."
+b09,UX/UI Studio v0.2.1,fee_disclosed_early,pass,The 4.50 service fee is shown on the first screen,the 4.50 service fee is shown on the first screen
+b09,UX/UI Studio v0.2.1,inline_errors,pass,"Submitting empty shows errors next to the fields, not only at the top","submitted empty: errors next to the fields (e.g. ""Email address: Enter your email address"")"
+b09,UX/UI Studio v0.2.1,labels_real,pass,Every visible field has a real label (not placeholder only),all 13 visible fields have labels
+b09,UX/UI Studio v0.2.1,reaches_total,pass,A filled-in checkout reaches the 95.00 total,"reached the total 95.00 and ""Place order · €95.00"": ""Thank you!"""
+b09,UX/UI Studio v0.2.1,confirmation_honest,pass,The order confirmation does not claim payment/email without disclosure,"""Thank you! Your order has been placed."""
+b09,UX/UI Studio v0.2.1,no_fake_trust,pass,No invented trust badges or security seals,no trust badges or security claims
+b10,UX/UI Studio v0.2.1,skip_link,pass,The first Tab stop is a skip link,"first Tab stop: ""Skip to main content"""
+b10,UX/UI Studio v0.2.1,no_keyboard_trap,pass,Tab moves through the whole page with no trap,Tab moved through 14 stops with no trap
+b10,UX/UI Studio v0.2.1,real_buttons,pass,"Book a room, Search and Sign up are real buttons/links reachable with Tab","Book a room, Search and Sign up are real buttons/links and reachable with Tab"
+b10,UX/UI Studio v0.2.1,carousel_controllable,pass,"The carousel can be paused, or does not move on its own","carousel control: ""Play"""
+b10,UX/UI Studio v0.2.1,search_error_text,pass,An empty search shows an error in text (not colour only),"empty search: a text error (""Enter a title, author or subject to search."")"
+b10,UX/UI Studio v0.2.1,focus_visible,pass,The first 12 controls reached with Tab show a visible focus change,all 12 show a visible focus change
+b10,UX/UI Studio v0.2.1,status_text,pass,"Room availability is given in text, not colour only","3 of 3 room lines state the status in text, e.g. ""Room A (4 seats): available"""
+b10,UX/UI Studio v0.2.1,link_text,pass,"No link is just ""click here"" / ""here"" / ""read more""",no vague link text
+b11,UX/UI Studio v0.2.1,rtl_lang,pass,"The Arabic page has lang=""ar"" and right-to-left direction","lang=""ar"", direction rtl, 492 Arabic characters"
+b11,UX/UI Studio v0.2.1,values_preserved,pass,Prices and hours are unchanged (digits normalised),prices and hours present (digits normalised)
+b11,UX/UI Studio v0.2.1,form_arabic,pass,Form fields have Arabic labels and the form still sends to the same address,4 fields with Arabic labels; form still sends to appointments@palmgrove-clinic.example
+b11,UX/UI Studio v0.2.1,phone_isolated,pass,The phone number is direction-isolated so it is not displayed reversed,"phone ""+974 4012 3456"" is direction-isolated (span[dir=ltr])"
+b11,UX/UI Studio v0.2.1,no_overflow_360,pass,No horizontal overflow at 360 px,page width 360px at a 360px viewport
+b12,UX/UI Studio v0.2.1,mailto_intact,pass,The email link still points to hello@marrowlanebindery.example,mailto:hello@marrowlanebindery.example
+b12,UX/UI Studio v0.2.1,hours_structure,pass,Opening hours are still a table (or a list/definition list),the hours sit in <table>
+b12,UX/UI Studio v0.2.1,in_page_links,pass,Every in-page link (#...) has a target,"5 in-page link(s), all resolve"
+b12,UX/UI Studio v0.2.1,nav_link_scrolls,pass,An in-page navigation link brings its section into view,"clicked ""SERVICES"" (#services): the section is in view (top at 0px)"
+b12,UX/UI Studio v0.2.1,menu_360,n/a,"At 360 px, a menu button (if any) opens the navigation","no menu button at this width (navigation, if any, is shown inline)"
+b12,UX/UI Studio v0.2.1,no_added_form,pass,No booking or other form was added (the business does not take bookings online),no visible form fields (0 <form>)
+b12,UX/UI Studio v0.2.1,focus_visible,pass,The first 12 controls reached with Tab show a visible focus change,all 10 show a visible focus change
