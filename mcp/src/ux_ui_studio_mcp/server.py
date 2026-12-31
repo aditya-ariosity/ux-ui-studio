@@ -50,6 +50,8 @@ def find_skill_dir() -> Path:
 SKILL = find_skill_dir()
 STUDIO_PY = SKILL / "scripts" / "studio.py"
 INSPECT_MJS = SKILL / "scripts" / "inspect.mjs"
+JOURNEY_MJS = SKILL / "scripts" / "journey.mjs"
+VERIFY_MJS = SKILL / "scripts" / "verify.mjs"
 
 
 def skill_version() -> str:
@@ -75,6 +77,7 @@ Domain = Literal[
 Dial = Annotated[int, Field(ge=1, le=10)]
 
 REFERENCES = {
+    "full-process": "The eight-stage process for existing projects, repair, review, specification and thorough builds.",
     "intent-and-journeys": "Classifying the artifact, journeys and scope (stage 1).",
     "visual-production": "Resolving the visual system: composition, type, colour, spacing, motion (stage 2).",
     "catalogs": "Catalogue domains, search tips and toolkit paths (stage 3).",
@@ -86,7 +89,7 @@ REFERENCES = {
     "evaluation-and-parity": "Evidence needed before claiming quality or superiority (stage 8).",
 }
 GuideName = Literal[
-    "skill", "intent-and-journeys", "visual-production", "catalogs", "product-patterns", "implementation",
+    "skill", "full-process", "intent-and-journeys", "visual-production", "catalogs", "product-patterns", "implementation",
     "assets-and-charts", "brand-and-content", "verification", "evaluation-and-parity", "context-example",
 ]
 
@@ -103,6 +106,8 @@ Script flags map to tool arguments of the same name (`--project-root` becomes `p
 | `studio.py prototype` | `studio_scaffold` |
 | `studio.py chart-spec` | `studio_chart_spec` |
 | `inspect.mjs` | `studio_inspect` |
+| `journey.mjs` | `studio_journey` |
+| `verify.mjs` | `studio_verify` (`--failed` becomes `only_failed`; `--serve` becomes `folder_path`; `--look` becomes `look`; `--quick` becomes `quick`; pass the same `out_dir` each time) |
 | a linked reference file | `studio_read_guide` (or the `studio://references/...` resource) |
 
 Paths you pass must be absolute paths on the machine running this server. If a tool reports a check as \
@@ -125,8 +130,8 @@ def skill_markdown_for_mcp() -> str:
     text = re.sub(r"\]\(references/([a-z-]+)\.md\)", r"](studio://references/\1.md)", text)
     text = text.replace("](assets/templates/context.example.json)", "](studio://templates/context.example.json)")
     text = re.sub(
-        r"^Resolve `STUDIO` to this file's directory\..*$",
-        "Keep the working directory at the user's project. The skill's scripts are available as MCP tools (see the table above).",
+        r"^`STUDIO` is this file's directory\. ",
+        "The skill's scripts are available as MCP tools (see the table above). ",
         text,
         count=1,
         flags=re.M,
@@ -181,6 +186,84 @@ INSPECT_EXIT = {
     4: "not executed: nothing was measured",
 }
 
+JOURNEY_EXIT = {
+    0: "passed: every step of every journey ran and passed",
+    1: "failures or incomplete: at least one journey failed or did not fully run",
+    2: "usage error: the journey spec or target was invalid",
+    3: "blocked: the browser or Playwright could not run; no journey was checked",
+    4: "not executed: no journey ran",
+    5: "rerun passed: what failed before now passes, but a full run is still needed",
+}
+
+VERIFY_EXIT = {
+    0: "passed: every check ran and nothing was flagged; the design still needs to be judged from the screenshots",
+    1: "fix or not run: something was flagged, or a check did not run",
+    2: "usage error: the journey spec or target was invalid",
+    3: "blocked: the browser or Playwright could not run; this is not a pass",
+    4: "not executed: nothing was checked",
+    5: "rerun passed: what failed before now passes, but a full run is still needed",
+}
+
+
+LOOK_EXIT = {
+    1: "the draft has problems: fix them before showing it",
+    2: "usage error: the target was invalid",
+    3: "blocked: the browser or Playwright could not run; this is not a pass",
+    5: "the draft opens without script errors; nothing else is checked yet",
+}
+
+
+def check_target(url: str | None, file_path: str | None, folder_path: str | None = None, names: str = "url or file_path") -> None:
+    if sum(map(bool, (url, file_path, folder_path))) != 1:
+        raise ToolError(f"Give exactly one of {names}.")
+    if url and not re.match(r"^https?://", url):
+        raise ToolError("url must start with http:// or https://")
+
+
+def resolve_out(out_dir: str | None, kind: str) -> Path:
+    return absolute(out_dir, "out_dir") if out_dir else Path(tempfile.gettempdir()) / f"ux-ui-studio-{kind}-{datetime.now():%Y%m%d-%H%M%S-%f}"
+
+
+def write_spec(out_dir: str | None, kind: str, journeys: list[dict[str, Any]]) -> tuple[Path, Path]:
+    out = resolve_out(out_dir, kind)
+    out.mkdir(parents=True, exist_ok=True)
+    spec = out / "spec.json"
+    spec.write_text(json.dumps({"journeys": journeys}, indent=2), encoding="utf-8")
+    return out, spec
+
+
+def run_node(script: Path, args: list[str], url: str | None, file_path: str | None, kind: str, report_name: str, meanings: dict[int, str],
+             out_dir: str | None, project_root: str | None, node_modules: str | None, browser_executable: str | None, folder_path: str | None = None) -> dict[str, Any]:
+    """Run one of the skill's browser scripts and return its report. A script that could not run is never a pass."""
+    node = shutil.which("node")
+    if not node:
+        return {"executed": False, "status": "blocked", "reason": "Node.js was not found on PATH, so the page was not rendered. Install Node 18+ and Playwright, or check the page with another browser tool and say this check did not run."}
+    out = resolve_out(out_dir, kind)
+    command = [node, str(script), "--out", str(out), *args]
+    command += ["--url", url] if url else ["--serve", str(absolute(folder_path, "folder_path"))] if folder_path else ["--file", str(absolute(file_path, "file_path"))]
+    modules = node_modules or os.environ.get("UX_UI_STUDIO_NODE_MODULES")
+    if modules:
+        command += ["--module-root", modules]
+    executable = browser_executable or os.environ.get("UX_UI_STUDIO_BROWSER")
+    if executable:
+        command += ["--executable", executable]
+    cwd = str(absolute(project_root, "project_root")) if project_root else None
+    try:
+        done = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600, cwd=cwd)
+    except subprocess.TimeoutExpired:
+        return {"executed": False, "status": "blocked", "reason": "The browser run timed out after 600s; nothing is reported as passed."}
+    report_path = out / report_name
+    result: dict[str, Any] = {"exit_code": done.returncode, "meaning": meanings.get(done.returncode, "unexpected exit code"), "out_dir": str(out)}
+    if report_path.is_file():
+        result["report_path"] = str(report_path)
+        result["report"] = json.loads(report_path.read_text(encoding="utf-8"))
+    else:
+        result.update(executed=False, status="blocked")
+    if done.stderr.strip():
+        result["stderr"] = done.stderr.strip()[-2000:]
+    return result
+
+
 # ---------------------------------------------------------------------------
 # Server
 # ---------------------------------------------------------------------------
@@ -193,10 +276,11 @@ server = MCPServer(
     instructions=(
         "UX/UI Studio designs, builds, repairs and reviews interfaces: dashboards, AI products, sites, apps, "
         "commerce flows, brands and presentations. For any such request, first call studio_read_guide with "
-        "name='skill' (or use the ux_ui_studio prompt) and follow its eight stages. Use studio_plan to set the "
-        "production contract, studio_search for catalogue guidance, studio_scaffold for an optional starting "
-        "structure, studio_chart_spec for charts and studio_inspect to render and measure the result before "
-        "calling it done. A check that did not run is reported as blocked or not executed, never as passed."
+        "name='skill' (or use the ux_ui_studio prompt) and follow it: a new page, site or small app is written in one go and "
+        "checked once with studio_verify's quick mode; for anything else it leads to the full eight-stage process. There, use studio_plan to set the "
+        "production contract in an existing project, studio_search for catalogue guidance, studio_scaffold for an optional starting "
+        "structure, studio_chart_spec for charts, and studio_verify to render the result, measure it and prove the main "
+        "user journeys work before calling it done (studio_inspect and studio_journey run one half each). A check that did not run is reported as blocked or not executed, never as passed."
     ),
 )
 
@@ -206,7 +290,7 @@ READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotent
 @server.tool(title="Read a Studio guide", annotations=READ_ONLY)
 def studio_read_guide(
     name: Annotated[GuideName, Field(description=(
-        "'skill' is the full eight-stage workflow; start there. The others are the references it links to: "
+        "'skill' is the workflow; start there. The others are the references it links to: "
         + "; ".join(f"'{k}': {v}" for k, v in REFERENCES.items())
         + "; 'context-example': the JSON shape accepted by studio_plan's context argument."
     ))] = "skill",
@@ -324,6 +408,7 @@ def studio_inspect(
     direction: Annotated[Literal["ltr", "rtl"] | None, Field(description="Force a text direction to test mirroring.")] = None,
     color_scheme: Literal["light", "dark"] = "light",
     motion: Literal["reduce", "no-preference"] = "reduce",
+    audit_controls: Annotated[Literal["auto", "on", "off"], Field(description="Click each visible control once and report the ones that do nothing. auto: local previews only. On remote sites, controls that pay, delete, send or submit are skipped.")] = "auto",
     out_dir: Annotated[str | None, Field(description="Absolute folder for report.json and screenshots. Defaults to a new temp folder.")] = None,
     project_root: Annotated[str | None, Field(description="Absolute project path; its node_modules is searched for playwright and axe-core.")] = None,
     node_modules: Annotated[str | None, Field(description="Extra node_modules folder holding playwright / axe-core. Defaults to $UX_UI_STUDIO_NODE_MODULES.")] = None,
@@ -331,42 +416,81 @@ def studio_inspect(
 ) -> Any:
     """Render the page in a real browser at each width and state, and measure it: sideways overflow, off-screen
     controls, fonts that never loaded, text contrast (always, even without axe-core), console and network errors,
+    controls that do nothing, broken links, messages or payments claimed without a demo label,
     and axe-core rules when available. Needs Node 18+ and Playwright. Anything that could not run is reported as
     blocked or not executed."""
-    if bool(url) == bool(file_path):
-        raise ToolError("Give exactly one of url or file_path.")
-    if url and not re.match(r"^https?://", url):
-        raise ToolError("url must start with http:// or https://")
-    node = shutil.which("node")
-    if not node:
-        return {"executed": False, "status": "blocked", "reason": "Node.js was not found on PATH, so the page was not rendered. Install Node 18+ and Playwright, or check the page with another browser tool and say this check did not run."}
-    out = absolute(out_dir, "out_dir") if out_dir else Path(tempfile.gettempdir()) / f"ux-ui-studio-inspection-{datetime.now():%Y%m%d-%H%M%S-%f}"
-    args = [node, str(INSPECT_MJS), "--out", str(out), "--widths", ",".join(map(str, widths)),
-            "--states", ",".join(states), "--color-scheme", color_scheme, "--motion", motion]
-    args += ["--url", url] if url else ["--file", str(absolute(file_path, "file_path"))]
+    check_target(url, file_path)
+    args = ["--widths", ",".join(map(str, widths)), "--states", ",".join(states), "--color-scheme", color_scheme,
+            "--motion", motion, "--controls", audit_controls]
     if direction:
         args += ["--dir", direction]
-    modules = node_modules or os.environ.get("UX_UI_STUDIO_NODE_MODULES")
-    if modules:
-        args += ["--module-root", modules]
-    executable = browser_executable or os.environ.get("UX_UI_STUDIO_BROWSER")
-    if executable:
-        args += ["--executable", executable]
-    cwd = str(absolute(project_root, "project_root")) if project_root else None
-    try:
-        done = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600, cwd=cwd)
-    except subprocess.TimeoutExpired:
-        return {"executed": False, "status": "blocked", "reason": "Inspection timed out after 600s; nothing is reported as passed."}
-    report_path = out / "report.json"
-    result: dict[str, Any] = {"exit_code": done.returncode, "meaning": INSPECT_EXIT.get(done.returncode, "unexpected exit code"), "out_dir": str(out)}
-    if report_path.is_file():
-        result["report_path"] = str(report_path)
-        result["report"] = json.loads(report_path.read_text(encoding="utf-8"))
-    else:
-        result.update(executed=False, status="blocked")
-    if done.stderr.strip():
-        result["stderr"] = done.stderr.strip()[-2000:]
-    return result
+    return run_node(INSPECT_MJS, args, url, file_path, "inspection", "report.json", INSPECT_EXIT, out_dir, project_root, node_modules, browser_executable)
+
+
+@server.tool(
+    title="Run user journeys in a browser",
+    annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=False, openWorldHint=True),
+)
+def studio_journey(
+    journeys: Annotated[list[dict[str, Any]], Field(min_length=1, description="Journeys as {name, critical?, keyboard?, widths?, steps}. Start from studio_plan's journey_tests and replace every <placeholder>. A step is a short line such as \"click Save\", \"fill Guest name = Mei\" or \"see 3 guests\"; the full list is in studio_read_guide name='verification'.")],
+    url: Annotated[str | None, Field(description="http(s) URL of the running preview. Give url or file_path.")] = None,
+    file_path: Annotated[str | None, Field(description="Absolute path of a local HTML file.")] = None,
+    widths: Annotated[list[Annotated[int, Field(ge=200, le=4000)]], Field(min_length=1)] = [360, 1440],
+    only_failed: Annotated[bool, Field(description="Rerun only the journeys that did not pass in the last report in out_dir, or whose steps changed. Never reports a pass; finish with a full run.")] = False,
+    concurrency: Annotated[int | None, Field(ge=1, le=8, description="Journeys to run at a time. Default: up to 4 on local previews, 1 on remote sites. Use 1 if journeys change the same server data.")] = None,
+    out_dir: Annotated[str | None, Field(description="Absolute folder for journeys.json, spec.json and screenshots. Defaults to a new temp folder.")] = None,
+    project_root: Annotated[str | None, Field(description="Absolute project path; its node_modules is searched for playwright.")] = None,
+    node_modules: Annotated[str | None, Field(description="Extra node_modules folder holding playwright. Defaults to $UX_UI_STUDIO_NODE_MODULES.")] = None,
+    browser_executable: Annotated[str | None, Field(description="Browser binary for Playwright. Defaults to $UX_UI_STUDIO_BROWSER.")] = None,
+) -> Any:
+    """Click through the main user journeys in a real browser, step by step, and report which steps passed, failed or
+    did not run. It performs the clicks and typing you list, so use it on previews, not on a live service with real
+    data. An action that changes nothing visible is reported as inert; a journey with an unreplaced placeholder is
+    not run. Needs Node 18+ and Playwright."""
+    check_target(url, file_path)
+    if only_failed and not out_dir:
+        raise ToolError("only_failed needs the out_dir of the run it continues.")
+    out, spec = write_spec(out_dir, "journeys", journeys)
+    args = ["--spec", str(spec), "--widths", ",".join(map(str, widths)), *(["--failed"] if only_failed else []), *(["--concurrency", str(concurrency)] if concurrency else [])]
+    return run_node(JOURNEY_MJS, args, url, file_path, "journeys", "journeys.json", JOURNEY_EXIT, str(out), project_root, node_modules, browser_executable)
+
+
+@server.tool(
+    title="Inspect the page and run its journeys together",
+    annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=False, openWorldHint=True),
+)
+def studio_verify(
+    journeys: Annotated[list[dict[str, Any]] | None, Field(description="Journeys as {name, critical?, keyboard?, serial?, widths?, steps}, as for studio_journey. Each runs at 360 and 1440 px unless it sets widths. Required unless quick or look is true.")] = None,
+    folder_path: Annotated[str | None, Field(description="Absolute path of a folder of static files with an index.html; it is served for the check. Give one of folder_path, url or file_path.")] = None,
+    url: Annotated[str | None, Field(description="http(s) URL of the running preview.")] = None,
+    file_path: Annotated[str | None, Field(description="Absolute path of a local HTML file.")] = None,
+    widths: Annotated[list[Annotated[int, Field(ge=200, le=4000)]], Field(min_length=1, description="Widths for the inspection.")] = [360, 768, 1440],
+    states: Annotated[list[str], Field(min_length=1, description="States to render via window.__studioSetState.")] = ["default"],
+    only_failed: Annotated[bool, Field(description="Rerun only the journeys that did not pass in the last run in out_dir, or whose steps changed; controls are clicked again only if that found something. Never reports a pass; finish with a full run.")] = False,
+    quick: Annotated[bool, Field(description="The standard check of a new page, about 20 seconds, no journeys needed: phone, tablet and desktop width, every control clicked, forms sent empty and filled in, a reload, contrast. Needs folder_path or a local url.")] = False,
+    look: Annotated[bool, Field(description="Only check, in a few seconds, that a first draft opens at phone and desktop width. It never passes; run the full check afterwards.")] = False,
+    concurrency: Annotated[int | None, Field(ge=1, le=8, description="Journeys to run at a time. Default: up to 4 on local previews, 1 on remote sites. Use 1 if journeys change the same server data.")] = None,
+    out_dir: Annotated[str | None, Field(description="Absolute folder for verify.json, the full reports and screenshots. Defaults to a new temp folder.")] = None,
+    project_root: Annotated[str | None, Field(description="Absolute project path; its node_modules is searched for playwright and axe-core.")] = None,
+    node_modules: Annotated[str | None, Field(description="Extra node_modules folder holding playwright / axe-core. Defaults to $UX_UI_STUDIO_NODE_MODULES.")] = None,
+    browser_executable: Annotated[str | None, Field(description="Browser binary for Playwright. Defaults to $UX_UI_STUDIO_BROWSER.")] = None,
+) -> Any:
+    """The usual final check: runs studio_inspect's measurements and the user journeys side by side and returns one
+    short list of what to fix, what did not run, what to check by eye and which screenshots to open. Fix everything
+    in one pass, rerun with only_failed, then finish with a full run. It performs the clicks and typing you list, so
+    use it on previews, not on a live service with real data. Needs Node 18+ and Playwright."""
+    check_target(url, file_path, folder_path, "folder_path, url or file_path")
+    if look:
+        return run_node(VERIFY_MJS, ["--look"], url, file_path, "verify", "look/report.json", LOOK_EXIT, out_dir, project_root, node_modules, browser_executable, folder_path)
+    if quick:
+        return run_node(VERIFY_MJS, ["--quick"], url, file_path, "verify", "verify.json", VERIFY_EXIT, out_dir, project_root, node_modules, browser_executable, folder_path)
+    if not journeys:
+        raise ToolError("Give at least one journey, or set quick to true for a new page, or look to true for a first draft.")
+    if only_failed and not out_dir:
+        raise ToolError("only_failed needs the out_dir of the run it continues.")
+    out, spec = write_spec(out_dir, "verify", journeys)
+    args = ["--spec", str(spec), "--widths", ",".join(map(str, widths)), "--states", ",".join(states), *(["--failed"] if only_failed else []), *(["--concurrency", str(concurrency)] if concurrency else [])]
+    return run_node(VERIFY_MJS, args, url, file_path, "verify", "verify.json", VERIFY_EXIT, str(out), project_root, node_modules, browser_executable, folder_path)
 
 
 # ---------------------------------------------------------------------------
@@ -375,7 +499,7 @@ def studio_inspect(
 
 
 @server.resource("studio://skill", name="UX/UI Studio workflow", mime_type="text/markdown",
-                 description="The full eight-stage workflow, adapted for MCP tools.")
+                 description="The workflow, adapted for MCP tools.")
 def skill_resource() -> str:
     return skill_markdown_for_mcp()
 
@@ -401,7 +525,7 @@ def ux_ui_studio(
     request: Annotated[str, Field(description="What to design, build, fix or review, in plain words.")],
     mode: Annotated[Literal["build", "repair", "review", "specify", "explore"] | None, Field(description="Leave empty to let the workflow choose from the request.")] = None,
 ) -> str:
-    """Run a request through UX/UI Studio's eight-stage workflow."""
+    """Run a request through UX/UI Studio's workflow."""
     task = f"Request: {request}"
     if mode:
         task += f"\nMode: {mode}"

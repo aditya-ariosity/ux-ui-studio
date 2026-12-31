@@ -4,7 +4,7 @@
 
 The [UX/UI Studio](https://github.com/aditya-ariosity/ux-ui-studio) skill as an MCP server, for clients that don't load `SKILL.md` skills, such as Cursor, VS Code, Claude Desktop, Windsurf or a custom agent.
 
-It gives the client the same eight-stage workflow, the reference guides and the skill's own tools. The tools call the skill's scripts unchanged, so the server and the skill always behave the same way. The skill folder ships inside the package; nothing else needs installing for the core tools.
+It gives the client the same workflow, the reference guides and the skill's own tools. The tools call the skill's scripts unchanged, so the server and the skill always behave the same way. The skill folder ships inside the package; nothing else needs installing for the core tools.
 
 ## What it exposes
 
@@ -18,7 +18,9 @@ It gives the client the same eight-stage workflow, the reference guides and the 
 | `studio_catalog` | Lists the catalogues and supported stacks. | No |
 | `studio_chart_spec` | Builds ECharts, Highcharts, Chart.js or Plotly options from a CSV or JSON file, with an accessible table. | No |
 | `studio_scaffold` | Generates a token-driven HTML starting point from a saved plan. It never overwrites a file. | Yes, one new file |
-| `studio_inspect` | Renders a URL or file in a real browser at each width and state, and measures overflow, off-screen controls, fonts, text contrast and console errors, plus axe-core when available. | Report and screenshots in a temp or chosen folder |
+| `studio_verify` | The usual final check: runs the two tools below side by side and returns one list of what to fix, what did not run and which screenshots to open. `only_failed` reruns just the journeys that did not pass, `folder_path` serves a folder of static files, `quick` checks a new page without any journeys, and `look` only checks that a first draft opens. | Reports and screenshots in a temp or chosen folder |
+| `studio_inspect` | Renders a URL or file in a real browser at each width and state, and measures overflow, off-screen controls, fonts, text contrast and console errors, plus axe-core when available. On local previews it also clicks each control and reports the ones that do nothing. | Report and screenshots in a temp or chosen folder |
+| `studio_journey` | Runs the main user journeys step by step in a real browser and reports each step as passed, failed or not run. | Report and screenshots in a temp or chosen folder |
 
 **Prompt:** `ux_ui_studio` (`request`, optional `mode`: build, repair, review, specify or explore) loads the workflow with your request attached.
 
@@ -29,9 +31,9 @@ The workflow text is the skill's own `SKILL.md`. The server adds a short table m
 ## Requirements
 
 - [uv](https://docs.astral.sh/uv/) (it fetches Python 3.11+ and the `mcp` package itself)
-- For `studio_inspect` only: Node.js 18+ and Playwright with a browser. axe-core is optional.
+- For `studio_verify`, `studio_inspect` and `studio_journey` only: Node.js 18+ and Playwright with a browser. axe-core is optional.
 
-Without Node or Playwright, `studio_inspect` returns `blocked`. It never returns a pass.
+Without Node or Playwright, all three return `blocked`. They never return a pass.
 
 ## Install
 

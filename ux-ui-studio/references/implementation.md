@@ -12,8 +12,9 @@ For a fresh web prototype with no chosen stack, plain HTML/CSS/JS can complete t
 - Use semantic buttons, links, labels, tables, landmarks, and status. Reuse proven primitives for modal focus, comboboxes, calendars, drag/drop, and complex navigation.
 - Share tokens and component anatomy. Use flexible grid tracks, min/max bounds, wrapping, intrinsic sizing, and logical properties. Keep overlays within the viewport and preserve visible focus.
 - Use realistic fixtures for long labels, missing data, large values, translated content, narrow screens, loading, error, and stale state.
+- Check numbers where they are typed, in lists as well as in forms. Refuse a negative, unclear or out-of-range value with a short message at the field; never strip characters to force one, or `-50` is saved as 50 and `5,5` as 55. Add and subtract money in whole cents, so a bill paid in parts ends at exactly 0.
 - Reserve media dimensions. Load fonts deliberately. Avoid layout shift and expensive motion. Use the relevant performance catalog and measure rather than asserting budgets passed.
-- Make actions change meaningful state. Retain input on error; allow cancellation/retry where needed; persist only appropriate demo state and protect existing project data.
+- Make actions change meaningful state, shown in the record that changed as well as in any confirmation. A toast over unchanged data is a fake action. Offer undo for reversible actions; for destructive ones name what will be lost and offer Cancel. Remove a control rather than ship it inert. Show missing values as words ("Never", "Not set"), not blanks or null. Do not hide a section the user asked for behind an unlabelled tab. Retain input on error; allow cancellation/retry where needed; persist only appropriate demo state and protect existing project data.
 
 ## Internal component and token toolkit
 

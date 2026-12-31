@@ -58,12 +58,13 @@ class Discovery(unittest.TestCase):
         tools, prompts, resources, init = run(go)
         self.assertEqual(sorted(t.name for t in tools.tools), sorted([
             "studio_read_guide", "studio_plan", "studio_search", "studio_catalog",
-            "studio_chart_spec", "studio_scaffold", "studio_inspect"]))
+            "studio_chart_spec", "studio_scaffold", "studio_inspect", "studio_journey", "studio_verify"]))
         self.assertEqual([p.name for p in prompts.prompts], ["ux_ui_studio"])
         uris = {r.uri for r in resources.resources}
         self.assertIn("studio://skill", uris)
         self.assertIn("studio://references/verification.md", uris)
-        self.assertEqual(len(uris), 11)
+        self.assertIn("studio://references/full-process.md", uris)
+        self.assertEqual(len(uris), 12)
         self.assertRegex(init.server_info.version, r"^\d+\.\d+\.\d+")
         self.assertIn("studio_read_guide", init.instructions)
         read_only = {t.name for t in tools.tools if t.annotations and t.annotations.read_only_hint}
@@ -74,8 +75,9 @@ class Guides(unittest.TestCase):
     def test_skill_guide_is_adapted_for_mcp(self):
         text = text_of(call("studio_read_guide", {"name": "skill"}))
         self.assertIn("Using UX/UI Studio through MCP", text)
-        self.assertIn("studio://references/verification.md", text)
-        self.assertNotIn("Resolve `STUDIO`", text)
+        self.assertIn("studio://references/full-process.md", text)
+        self.assertNotIn("`STUDIO` is this file's directory", text)
+        self.assertIn("## 7. Inspect and correct", text_of(call("studio_read_guide", {"name": "full-process"})))
         self.assertNotIn("](references/", text)
         self.assertTrue(text.startswith("# UX/UI Studio\n"), text[:80])
 
@@ -92,7 +94,7 @@ class Guides(unittest.TestCase):
         text = run(go).messages[0].content.text
         self.assertIn("Request: booking form for a dentist", text)
         self.assertIn("Mode: build", text)
-        self.assertIn("## 7. Inspect and correct", text)
+        self.assertIn("## 3. Check once", text)
 
 
 class Catalogue(unittest.TestCase):
@@ -183,6 +185,69 @@ class Inspect(unittest.TestCase):
         contrast = report["runs"][0]["observations"]["contrast"]
         self.assertGreaterEqual(contrast["low_contrast_count"], 1)
         self.assertEqual(value["exit_code"], 1)
+
+
+class Journey(Inspect):
+    def setUp(self):
+        super().setUp()
+        self.page.write_text('<!doctype html><html lang="en"><title>t</title><body><h1>Hi</h1><p id="o">Kwame</p>'
+                             '<button onclick="o.textContent=\'Mei\'">Reassign</button><button>Dead</button></body></html>', encoding="utf-8")
+
+    def journey(self, name, expected):
+        return {"name": name, "steps": [{"do": "click", "target": {"role": "button", "name": name}}, {"expect": "text", "text": expected}]}
+
+    def test_needs_exactly_one_target(self):
+        self.assertTrue(call("studio_journey", {"journeys": [self.journey("Reassign", "Mei")]}).is_error)
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def test_missing_browser_is_blocked_not_passed(self):
+        value = call_json(self, "studio_journey", {"journeys": [self.journey("Reassign", "Mei")], "file_path": str(self.page),
+                                                    "out_dir": str(self.tmp / "out"), "browser_executable": str(self.tmp / "missing-browser")})
+        self.assertEqual(value["exit_code"], 3)
+
+    @unittest.skipUnless(os.environ.get("UX_UI_STUDIO_NODE_MODULES") and shutil.which("node"), "set UX_UI_STUDIO_NODE_MODULES to run a real browser")
+    def test_real_render_flags_low_contrast(self):   # replaces the inherited check: here, working and dead actions
+        value = call_json(self, "studio_journey", {"journeys": [self.journey("Reassign", "Mei"), self.journey("Dead", "Mei")],
+                                                    "file_path": str(self.page), "widths": [360], "out_dir": str(self.tmp / "out")})
+        self.assertEqual([j["status"] for j in value["report"]["journeys"]], ["pass", "fail"])
+        self.assertEqual(value["exit_code"], 1)
+        again = call_json(self, "studio_journey", {"journeys": [self.journey("Reassign", "Mei"), self.journey("Dead", "Mei")], "only_failed": True,
+                                                    "file_path": str(self.page), "widths": [360], "out_dir": str(self.tmp / "out")})
+        self.assertEqual([j["status"] for j in again["report"]["journeys"]], ["passed_earlier", "fail"])
+
+    def test_only_failed_needs_the_earlier_folder(self):
+        for tool in ("studio_journey", "studio_verify"):
+            self.assertTrue(call(tool, {"journeys": [self.journey("Reassign", "Mei")], "file_path": str(self.page), "only_failed": True}).is_error)
+
+    def test_verify_needs_one_target_and_journeys(self):
+        self.assertTrue(call("studio_verify", {"file_path": str(self.page)}).is_error)
+        self.assertTrue(call("studio_verify", {"file_path": str(self.page), "folder_path": str(self.tmp), "look": True}).is_error)
+
+    @unittest.skipUnless(os.environ.get("UX_UI_STUDIO_NODE_MODULES") and shutil.which("node"), "set UX_UI_STUDIO_NODE_MODULES to run a real browser")
+    def test_verify_serves_a_folder_and_looks_at_a_draft(self):
+        site = self.tmp / "site"
+        site.mkdir()
+        (site / "index.html").write_text(self.page.read_text(encoding="utf-8"), encoding="utf-8")
+        value = call_json(self, "studio_verify", {"folder_path": str(site), "look": True, "out_dir": str(self.tmp / "l")})
+        self.assertEqual((value["exit_code"], len(value["report"]["runs"])), (5, 2))
+        value = call_json(self, "studio_verify", {"folder_path": str(site), "quick": True, "out_dir": str(self.tmp / "q")})
+        self.assertTrue(value["report"]["status"] in ("pass", "fix_needed"), value)
+        self.assertTrue(all(Path(shot).name.startswith("sheet-") for shot in value["report"]["screenshots"]), value)
+        value = call_json(self, "studio_verify", {"folder_path": str(site), "journeys": [{"name": "Reassign", "steps": ["click Reassign", "see Mei"]}], "widths": [360], "out_dir": str(self.tmp / "s")})
+        self.assertEqual(value["report"]["journeys"]["passed"], 2)
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def test_verify_without_a_browser_is_blocked(self):
+        value = call_json(self, "studio_verify", {"journeys": [self.journey("Reassign", "Mei")], "file_path": str(self.page),
+                                                   "out_dir": str(self.tmp / "v"), "browser_executable": str(self.tmp / "missing-browser")})
+        self.assertEqual((value["exit_code"], value["report"]["status"]), (3, "blocked"))
+
+    @unittest.skipUnless(os.environ.get("UX_UI_STUDIO_NODE_MODULES") and shutil.which("node"), "set UX_UI_STUDIO_NODE_MODULES to run a real browser")
+    def test_verify_returns_one_list(self):
+        value = call_json(self, "studio_verify", {"journeys": [self.journey("Reassign", "Mei"), self.journey("Dead", "Mei")],
+                                                   "file_path": str(self.page), "widths": [360], "out_dir": str(self.tmp / "v")})
+        self.assertEqual((value["exit_code"], value["report"]["status"]), (1, "fix_needed"))
+        self.assertTrue(any('Journey "Dead' in item for item in value["report"]["fix"]))
 
 
 if __name__ == "__main__":

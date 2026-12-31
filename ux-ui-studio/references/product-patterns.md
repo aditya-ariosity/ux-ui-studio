@@ -6,15 +6,15 @@ Start with `Decision | Signal | Comparison | Grain | Freshness | Action | Failur
 
 ## AI products and agents
 
-Distinguish suggestion, drafting, recommendation, and execution. Resolve `Task | AI role | Source | Failure | Consequence | Human control | Escalation`. Provide context scope, provenance, output distinction, compare/diff, edit, accept/reject, retry, undo, and non-AI fallback. Preserve original content. Preview exact changes before consequential execution. Do not invent confidence percentages or backend guarantees. Show uncertainty that changes the decision. Handle partial generation, source conflict, permission denial, tool failure, cancellation, and compensation.
+Distinguish suggestion, drafting, recommendation, and execution. Resolve `Task | AI role | Source | Failure | Consequence | Human control | Escalation`. Provide context scope, provenance, output distinction, compare/diff, edit, accept/reject, retry, undo, and non-AI fallback. Preserve original content. Preview exact changes before consequential execution. Do not invent confidence percentages or backend guarantees. Show uncertainty that changes the decision. Without a model, key or network, still answer from the supplied material by local search, labelled as such; "not configured" is not an outcome. Keep a human route visible throughout and repeat it whenever the assistant cannot answer. Handle partial generation, source conflict, permission denial, tool failure, cancellation, and compensation.
 
 ## Forms, transactions, commerce
 
-Use visible labels, appropriate input types, retained values, inline errors, a linked error summary when needed, review, repeat-submission prevention, status, safe retry, and confirmation. Show actual product imagery, options, availability, complete costs, and source-dependent policies when supplied. Local demo submission must not claim a real booking/order/payment. Missing policy is an open product decision; it does not prevent implementing ordinary reversible visual choices.
+Use visible labels, appropriate input types, retained values, inline errors, a linked error summary when needed, review, repeat-submission prevention, status, safe retry, and confirmation. Show actual product imagery, options, availability, complete costs, and source-dependent policies when supplied. Local demo submission must not claim a real booking/order/payment, or that an email or text was sent; say what would happen and that this is a demo. A call to action must reach the step it names: if the page says "Book", build the booking step. Give each step one forward control and label calendar or list pagers specifically ("Later dates"), so they are not mistaken for it. Missing policy is an open product decision; it does not prevent implementing ordinary reversible visual choices.
 
 ## Expert tools
 
-Preserve selection, object identity, history, precise values, shortcuts, direct manipulation, and edit/interaction modes. Keep control panels compact and predictable. Use deliberate density and stable baselines. Check zoom/pan, collapsed panels, large values, undo/redo, import failure, and recovery.
+Open on a usable canvas or document, not on a welcome screen; keep templates, samples and past files one step away. Preserve selection, object identity, history, precise values, shortcuts, direct manipulation, and edit/interaction modes. Keep control panels compact and predictable. Use deliberate density and stable baselines. Check zoom/pan, collapsed panels, large values, undo/redo, import failure, and recovery.
 
 ## Institutional and public-service experiences
 

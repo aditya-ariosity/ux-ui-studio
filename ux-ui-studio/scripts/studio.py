@@ -21,6 +21,8 @@ CATALOG = ROOT / "assets/catalog"
 sys.path.insert(0, str(CATALOG / "scripts"))
 from core import AVAILABLE_STACKS, CSV_CONFIG, search, search_stack  # noqa: E402
 from design_system import DesignSystemGenerator  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts"))
+from journeys import journey_tests  # noqa: E402
 
 RECIPES = {
     "dashboard": {
@@ -517,7 +519,8 @@ def plan(request, project, context=None, artifact=None, stack=None, theme=None, 
             colors.update({k: v for k, v in raw_colors.items() if k in colors})
     override = context.get("colors", {})
     if not isinstance(override, dict) or len(safe_colors(override)) != len(override) or any(k not in colors for k in override):
-        raise ValueError("Color overrides must be known semantic roles with six-digit hex values")
+        wrong = [k for k in override if k not in colors] if isinstance(override, dict) else []
+        raise ValueError((f"Unknown colour role: {', '.join(map(str, wrong))}. " if wrong else "Colours must be six-digit hex values such as #6B2D3C. ") + f"Roles: {', '.join(colors)}")
     colors.update(safe_colors(override))
     checks = ensure_pairs(colors, locked=set(override))
     locale = context.get("locale")
@@ -565,6 +568,7 @@ def plan(request, project, context=None, artifact=None, stack=None, theme=None, 
         "script_requirements": [*scripts, "latin"] if scripts else ["latin"],
         "composition": recipe["regions"], "journey": recipe["journey"],
         "components": recipe["components"], "required_states": recipe["states"],
+        "journey_tests": journey_tests(artifact),
         "visual": {"theme": theme, "style": context.get("style", recipe["style"]), "density": density,
             "variance": variance, "motion": motion, "colors": colors,
             "fonts": fonts, "script_fonts": script_fonts, "font_stacks": stacks,
@@ -605,6 +609,9 @@ def persist(contract, project, page=None, revise=False):
     elif not (directory / "tokens.css").exists():
         atomic_write(directory / "tokens.css", token_css(existing))
     created = []
+    journeys = directory / "journeys.json"
+    if not journeys.exists():
+        atomic_write(journeys, json.dumps({"journeys": contract["journey_tests"]["journeys"]}, indent=2) + "\n")
     if page:
         path = directory / "pages" / (slug(page) + ".json")
         payload = {"page": page, "artifact": contract["artifact"], "journey": contract["journey"],
@@ -662,7 +669,7 @@ def main():
     p = commands.add_parser("plan")
     p.add_argument("--request", required=True)
     p.add_argument("--project-root", type=Path, required=True)
-    p.add_argument("--context", type=Path)
+    p.add_argument("--context", help="JSON file, or the JSON itself")
     p.add_argument("--artifact", choices=RECIPES)
     p.add_argument("--stack", choices=[*AVAILABLE_STACKS, "unknown"])
     p.add_argument("--theme", choices=["light", "dark"])
@@ -689,9 +696,10 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "plan":
-            context = json.loads(args.context.read_text()) if args.context else {}
+            context = json.loads(args.context if args.context.lstrip().startswith("{") else Path(args.context).read_text(encoding="utf-8")) if args.context else {}
             if not isinstance(context, dict):
                 raise ValueError("Context must be an object")
+        if args.command == "plan":
             value = plan(args.request, args.project_root.resolve(), context, args.artifact, args.stack, args.theme, args.density, args.variance, args.motion)
             if args.save:
                 value = persist(value, args.project_root.resolve(), args.page, args.revise)
